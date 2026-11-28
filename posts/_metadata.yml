@@ -6,3 +6,6 @@ freeze: true
 
 # Enable banner style title blocks
 title-block-banner: false
+
+# Apply post-specific title styling.
+body-classes: blog-post

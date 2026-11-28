@@ -1,0 +1,47 @@
+<script>
+(() => {
+  const currentTheme = () =>
+    document.body?.classList.contains("quarto-dark") ? "dark" : "light";
+
+  const syncFrame = (frame) => {
+    const send = () => {
+      frame.contentWindow?.postMessage(
+        { type: "site-theme", theme: currentTheme() },
+        window.location.origin,
+      );
+    };
+    if (frame.dataset.themeBridge !== "ready") {
+      frame.addEventListener("load", send);
+      frame.dataset.themeBridge = "ready";
+    }
+    send();
+  };
+
+  const start = () => {
+    document.querySelectorAll("iframe").forEach(syncFrame);
+    new MutationObserver((changes) => {
+      for (const change of changes) {
+        if (change.type === "attributes") {
+          document.querySelectorAll("iframe").forEach(syncFrame);
+        } else {
+          change.addedNodes.forEach((node) => {
+            if (node instanceof HTMLIFrameElement) syncFrame(node);
+            node.querySelectorAll?.("iframe").forEach(syncFrame);
+          });
+        }
+      }
+    }).observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"],
+      childList: true,
+      subtree: true,
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>

@@ -1,0 +1,613 @@
+{
+  "mode": "fixed teacher histories, cache disabled, four sessions",
+  "rows": [
+    {
+      "session": "001",
+      "turn": 1,
+      "visible_s": 2.6607899999944493,
+      "action_s": 2.95091750001302,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 1,
+      "visible_s": 2.5550294590066187,
+      "action_s": 3.4159947510343045,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 1,
+      "visible_s": 2.8189364159479737,
+      "action_s": 3.555491790990345,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 1,
+      "visible_s": 2.5453830000478774,
+      "action_s": 4.103511916997377,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 2,
+      "visible_s": 2.209910708013922,
+      "action_s": 2.6714527499862015,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 2,
+      "visible_s": 1.9034664169885218,
+      "action_s": 2.371166000026278,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 2,
+      "visible_s": 2.3736621669959277,
+      "action_s": 3.4236442919936962,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 2,
+      "visible_s": 1.8550015829969198,
+      "action_s": 2.5396474999724887,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 3,
+      "visible_s": 2.0510877090273425,
+      "action_s": 2.2832010010024533,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 3,
+      "visible_s": 1.6045457910513505,
+      "action_s": 1.92015929101035,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 3,
+      "visible_s": 1.8842864999896847,
+      "action_s": 2.466204582946375,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 3,
+      "visible_s": 2.241915750026237,
+      "action_s": 2.954777708975598,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 4,
+      "visible_s": 1.7128372909501195,
+      "action_s": 2.0331252909381874,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 4,
+      "visible_s": 2.2839592499658465,
+      "action_s": 2.7058889159816317,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 4,
+      "visible_s": 1.9628520419937558,
+      "action_s": 2.5912157500279136,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 4,
+      "visible_s": 2.3786920410348102,
+      "action_s": 3.0925244159880094,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 5,
+      "visible_s": 2.253212499897927,
+      "action_s": 2.848729041928891,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 5,
+      "visible_s": 2.4623872929951176,
+      "action_s": 3.43920129298931,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 5,
+      "visible_s": 7.165275791019667,
+      "action_s": 9.061997666023672,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 5,
+      "visible_s": 7.266264832986053,
+      "action_s": 10.534496790962294,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 6,
+      "visible_s": 1.7430385409970768,
+      "action_s": 2.078505875018891,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 6,
+      "visible_s": 1.2738929580082186,
+      "action_s": 1.5710202500340529,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 6,
+      "visible_s": 1.5348549169721082,
+      "action_s": 2.450293292000424,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 6,
+      "visible_s": 9.179479915997945,
+      "action_s": 10.573742665990721,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 7,
+      "visible_s": 2.2794512920081615,
+      "action_s": 3.4489369170041755,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 7,
+      "visible_s": 2.9469993330421858,
+      "action_s": 4.049823458073661,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 8,
+      "visible_s": 3.3219652080442756,
+      "action_s": 4.734555916045792,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 8,
+      "visible_s": 4.234421083994675,
+      "action_s": 5.209468999993987,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 7,
+      "visible_s": 2.3652856670087203,
+      "action_s": 3.8273641250561923,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 8,
+      "visible_s": 2.559961209015455,
+      "action_s": 3.5750061250291765,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 7,
+      "visible_s": 1.8736902080127038,
+      "action_s": 4.988951958017424,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 9,
+      "visible_s": 2.5762310839490965,
+      "action_s": 3.6010556249530055,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 9,
+      "visible_s": 2.1499738339916803,
+      "action_s": 3.2878907090052962,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 8,
+      "visible_s": 2.818044290994294,
+      "action_s": 4.117520665982738,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 9,
+      "visible_s": 1.5435805820743553,
+      "action_s": 1.9714196240529418,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 9,
+      "visible_s": 1.5569615409476683,
+      "action_s": 1.934597582963761,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 10,
+      "visible_s": 2.174864541972056,
+      "action_s": 4.563365917012561,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 10,
+      "visible_s": 1.8343163749668747,
+      "action_s": 2.1871575829572976,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 10,
+      "visible_s": 2.6852336670272052,
+      "action_s": 9.499211500049569,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 11,
+      "visible_s": 1.7289571670116857,
+      "action_s": 4.2175251669832505,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 11,
+      "visible_s": 2.94287158298539,
+      "action_s": 3.5629918329650536,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 11,
+      "visible_s": 2.0511170419631526,
+      "action_s": 3.312157207983546,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 10,
+      "visible_s": 1.5152656249701977,
+      "action_s": 2.2297089169733226,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 11,
+      "visible_s": 1.6600132909370586,
+      "action_s": 2.4914182909415103,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 12,
+      "visible_s": 1.5921854589832947,
+      "action_s": 2.2840320430113934,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 12,
+      "visible_s": 1.7966414589900523,
+      "action_s": 2.4469663339550607,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 12,
+      "visible_s": 7.220801166025922,
+      "action_s": 8.372727041016333,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 12,
+      "visible_s": 2.757022291945759,
+      "action_s": 3.3359073759638704,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 13,
+      "visible_s": 1.7749022919451818,
+      "action_s": 4.28896445792634,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 13,
+      "visible_s": 5.101190043031238,
+      "action_s": 7.734677668020595,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 13,
+      "visible_s": 1.9732315830187872,
+      "action_s": 3.289555791008752,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 14,
+      "visible_s": 3.649171125027351,
+      "action_s": 4.808126541029196,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 14,
+      "visible_s": 3.3472980419755913,
+      "action_s": 4.220140957972035,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 14,
+      "visible_s": 2.86083033203613,
+      "action_s": 4.135212457040325,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 13,
+      "visible_s": 3.439862542960327,
+      "action_s": 5.704786708985921,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 14,
+      "visible_s": 2.0405826659407467,
+      "action_s": 2.713948290969711,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 15,
+      "visible_s": 2.7654647500021383,
+      "action_s": 3.5342627079808153,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 15,
+      "visible_s": 3.098077207978349,
+      "action_s": 4.582787790975999,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 15,
+      "visible_s": 3.5528714589891024,
+      "action_s": 4.37018025002908,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 15,
+      "visible_s": 2.144070415990427,
+      "action_s": 3.064619207987562,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 16,
+      "visible_s": 3.2202499579871073,
+      "action_s": 5.2027019579545595,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 16,
+      "visible_s": 3.4155340410070494,
+      "action_s": 6.330552291008644,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 16,
+      "visible_s": 3.1409426259924658,
+      "action_s": 5.66082616703352,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 16,
+      "visible_s": 2.769749708008021,
+      "action_s": 6.057465874997433,
+      "stall": true,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 17,
+      "visible_s": 3.7306846249848604,
+      "action_s": 4.921898833999876,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 17,
+      "visible_s": 3.4672872090013698,
+      "action_s": 5.532845416979399,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 17,
+      "visible_s": 1.7357145840651356,
+      "action_s": 3.053896459052339,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 17,
+      "visible_s": 5.98289741697954,
+      "action_s": 7.699581333028618,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 18,
+      "visible_s": 1.7257065830635838,
+      "action_s": 2.397090125014074,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 18,
+      "visible_s": 3.386890125053469,
+      "action_s": 4.637570584018249,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 18,
+      "visible_s": 3.0730534580070525,
+      "action_s": 5.929141540953424,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 18,
+      "visible_s": 2.9503776670317166,
+      "action_s": 4.276605374994688,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "001",
+      "turn": 19,
+      "visible_s": 3.601327540935017,
+      "action_s": 5.50011237495346,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "002",
+      "turn": 19,
+      "visible_s": 4.564272958028596,
+      "action_s": 5.352463332994375,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "003",
+      "turn": 19,
+      "visible_s": 3.4184484590077773,
+      "action_s": 5.636841374973301,
+      "stall": false,
+      "valid": true
+    },
+    {
+      "session": "000",
+      "turn": 19,
+      "visible_s": 4.975041625031736,
+      "action_s": 7.431472999975085,
+      "stall": false,
+      "valid": true
+    }
+  ]
+}

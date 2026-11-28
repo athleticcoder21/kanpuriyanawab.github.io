@@ -15,8 +15,11 @@ project:
 
 format:
   html:
-    theme: default
+    theme:
+      light: default
+      dark: darkly
     css: site.css
+    include-in-header: theme-bridge.html
     toc: false
     highlight-style: github-dark
     include-before-body: _nav.html
@@ -38,3 +41,10 @@ execute:
 
 resources:
   - CNAME
+  - posts/assets/shared_coding_agent/trace_walkthrough_data.json
+  - posts/assets/shared_coding_agent/reuse_measured.json
+  - posts/assets/shared_coding_agent/load_cache_off.json
+  - posts/assets/shared_coding_agent/iframe-theme.css
+  - posts/assets/shared_coding_agent/iframe-theme.js
+  - posts/assets/shared_coding_agent/measured_results.html
+  - posts/assets/shared_coding_agent/measured_results.json

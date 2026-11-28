@@ -1,0 +1,132 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>A coding task moves through the model and repository</title>
+  <link rel="stylesheet" href="iframe-theme.css">
+  <script src="iframe-theme.js"></script>
+  <style>
+    * { box-sizing: border-box; }
+    body { margin: 0; padding: 14px; color: #1c2426; background: #f8f6f0; font: 15px/1.45 system-ui, sans-serif; }
+    .panel { max-width: 980px; margin: 0 auto; padding: 18px; border: 1px solid #dcd7c9; border-radius: 12px; background: #f8f6f0; }
+    h2 { margin: 0 0 4px; color: #1c2426; font-size: 20px; }
+    .intro, .caption { margin: 0; color: #43514f; font-size: 13px; }
+    .timeline { display: grid; grid-template-columns: repeat(5, minmax(120px, 1fr)); gap: 18px; position: relative; margin: 22px 0 16px; }
+    .stage { position: relative; min-height: 122px; padding: 12px; border: 1px solid #dcd7c9; border-radius: 9px; background: #eef0e9; }
+    .stage:not(:last-child)::after { content: "→"; position: absolute; z-index: 1; top: 45%; right: -18px; width: 18px; color: #0f5f6e; font-size: 19px; font-weight: 700; text-align: center; }
+    .step { display: block; margin-bottom: 8px; color: #0f5f6e; font-size: 11px; font-weight: 700; letter-spacing: .08em; text-transform: uppercase; }
+    .stage strong { display: block; margin-bottom: 5px; color: #1c2426; font-size: 14px; }
+    .stage p { margin: 0; color: #43514f; font-size: 12px; }
+    .stage.model { border-color: #0f5f6e; background: #e5efeb; }
+    .stage.pause { border-color: #a87536; background: #f3ecdf; }
+    .lanes { display: grid; grid-template-columns: 155px 1fr; gap: 8px 12px; align-items: center; margin: 16px 0; }
+    .lane-label { color: #43514f; font-size: 12px; font-weight: 650; }
+    .lane { display: flex; min-height: 30px; overflow: hidden; border-radius: 5px; background: #e7e2d7; }
+    .segment { display: flex; align-items: center; justify-content: center; padding: 5px 7px; color: #1c2426; font-size: 11px; text-align: center; }
+    .segment.active { background: #0f5f6e; color: #fff; }
+    .segment.wait { border: 1px dashed #a87536; background: #f3ecdf; }
+    .segment.memory { border: 1px solid #758e8c; background: #dbe7e2; }
+    .outcomes { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 18px; }
+    .metric { padding: 10px 12px; border: 1px solid #dcd7c9; border-radius: 8px; background: #eef0e9; }
+    .metric b { display: block; color: #1c2426; font-size: 20px; font-variant-numeric: tabular-nums; }
+    .metric span { color: #43514f; font-size: 11px; }
+    .gaps { margin-top: 16px; padding-top: 14px; border-top: 1px solid #dcd7c9; }
+    .gaps h3 { margin: 0 0 3px; color: #1c2426; font-size: 14px; }
+    .gap-list { display: grid; grid-template-columns: repeat(5, 1fr); gap: 8px; margin-top: 10px; }
+    .gap { min-width: 0; }
+    .gap-label { display: flex; justify-content: space-between; gap: 4px; margin-bottom: 3px; color: #43514f; font-size: 10px; }
+    .track { height: 9px; overflow: hidden; border-radius: 99px; background: #e7e2d7; }
+    .bar { height: 100%; border-radius: inherit; background: #0f5f6e; }
+    .gap:last-child .bar { background: #a87536; }
+    .caption { margin-top: 10px; }
+    html.quarto-dark body { color: #e8e5dc; background: #191d1d; }
+    html.quarto-dark .panel { color: #e8e5dc; background: #191d1d; border-color: #39434e; }
+    html.quarto-dark h2, html.quarto-dark h3, html.quarto-dark .stage strong, html.quarto-dark .metric b { color: #f6f2e8; }
+    html.quarto-dark .intro, html.quarto-dark .caption, html.quarto-dark .lane-label, html.quarto-dark .stage p, html.quarto-dark .metric span, html.quarto-dark .gap-label { color: #bdc4bd; }
+    html.quarto-dark .stage, html.quarto-dark .metric { background: #242b29; border-color: #45515e; }
+    html.quarto-dark .stage.model { background: #203532; border-color: #43847c; }
+    html.quarto-dark .stage.pause, html.quarto-dark .segment.wait { background: #352e23; border-color: #a87536; }
+    html.quarto-dark .segment { color: #e8e5dc; }
+    html.quarto-dark .segment.active { color: #fff; }
+    html.quarto-dark .segment.memory { background: #28363a; border-color: #607e83; }
+    html.quarto-dark .lane, html.quarto-dark .track { background: #303535; }
+    html.quarto-dark .gaps { border-color: #39434e; }
+    @media (max-width: 720px) {
+      body { padding: 8px; }
+      .panel { padding: 13px; }
+      .timeline { grid-template-columns: 1fr; gap: 14px; }
+      .stage { min-height: 0; }
+      .stage:not(:last-child)::after { content: "↓"; top: auto; right: 50%; bottom: -17px; transform: translateX(50%); }
+      .lanes { grid-template-columns: 1fr; gap: 5px; }
+      .lane-label { margin-top: 5px; }
+      .outcomes { gap: 6px; }
+      .metric { padding: 8px; }
+      .metric b { font-size: 17px; }
+      .gap-list { grid-template-columns: 1fr; gap: 5px; }
+      .gap { display: grid; grid-template-columns: 55px 1fr; gap: 8px; align-items: center; }
+      .gap-label { margin: 0; }
+    }
+  </style>
+</head>
+<body>
+  <main class="panel">
+    <h2>One coding task, moving between model and repository</h2>
+    <p class="intro">The model proposes the next step; the coding client carries it out and brings the result back.</p>
+
+    <div class="timeline" aria-label="Request lifecycle">
+      <section class="stage">
+        <span class="step">1 · Ask</span>
+        <strong>Engineer describes a task</strong>
+        <p>The coding client sends the conversation to the model endpoint.</p>
+      </section>
+      <section class="stage model">
+        <span class="step">2 · Think</span>
+        <strong>Model generates a next step</strong>
+        <p>Inference runs on the TPU and returns text or a tool call.</p>
+      </section>
+      <section class="stage">
+        <span class="step">3 · Act</span>
+        <strong>Client uses repository tools</strong>
+        <p>It reads or edits files, runs tests, and collects the result.</p>
+      </section>
+      <section class="stage pause">
+        <span class="step">4 · Wait</span>
+        <strong>Tool work happens off the TPU</strong>
+        <p>The client runs the tool; the agent waits for its result.</p>
+      </section>
+      <section class="stage model">
+        <span class="step">5 · Resume</span>
+        <strong>Result returns to the model</strong>
+        <p>The model reads the updated history and streams its next action.</p>
+      </section>
+    </div>
+
+    <div class="lanes" aria-label="Activity across the request lifecycle">
+      <span class="lane-label">Model server requests</span>
+      <div class="lane"><span class="segment active" style="width:32%">This agent's request</span><span class="segment wait" style="width:36%">No request from this agent; TPU may serve others</span><span class="segment active" style="width:32%">This agent's next request</span></div>
+      <span class="lane-label">Conversation cache (HBM)</span>
+      <div class="lane"><span class="segment memory" style="width:32%">Built while reading conversation</span><span class="segment memory" style="width:36%">May remain during tool work</span><span class="segment memory" style="width:32%">Can be reused if retained</span></div>
+    </div>
+    <p class="caption">While the tool runs, a cached copy of the conversation may occupy TPU memory (HBM). We have not measured whether it stays reusable until the next request; memory pressure may evict it.</p>
+
+    <div class="outcomes" aria-label="Measured live task result">
+      <div class="metric"><b>5</b><span>model requests</span></div>
+      <div class="metric"><b>5 / 5</b><span>existing tests passed</span></div>
+      <div class="metric"><b>19.2 s</b><span>task to verified patch</span></div>
+    </div>
+
+    <section class="gaps" aria-label="Measured tool completion to next action intervals">
+      <h3>After each tool finished, how long until OpenCode started the next step?</h3>
+      <p class="intro">The clock starts when OpenCode marks a tool finished and stops when it starts the next tool call or final text. Read left to right in task order. Five transitions are too few to estimate a p95.</p>
+      <div class="gap-list">
+        <div class="gap"><div class="gap-label"><span>Tool #1 finished</span><b>0.93 s</b></div><div class="track"><div class="bar" style="width:18%"></div></div></div>
+        <div class="gap"><div class="gap-label"><span>Tool #2 finished</span><b>1.19 s</b></div><div class="track"><div class="bar" style="width:23%"></div></div></div>
+        <div class="gap"><div class="gap-label"><span>Tool #3 finished</span><b>1.19 s</b></div><div class="track"><div class="bar" style="width:23%"></div></div></div>
+        <div class="gap"><div class="gap-label"><span>Tool #4 finished</span><b>5.25 s</b></div><div class="track"><div class="bar" style="width:100%"></div></div></div>
+        <div class="gap"><div class="gap-label"><span>Tool #5 finished</span><b>0.74 s</b></div><div class="track"><div class="bar" style="width:14%"></div></div></div>
+      </div>
+    </section>
+  </main>
+</body>
+</html>

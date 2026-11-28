@@ -1,0 +1,3 @@
+# Explicit local profile: default publishing retains draft: true behavior.
+website:
+  draft-mode: visible
