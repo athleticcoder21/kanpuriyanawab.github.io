@@ -20,6 +20,7 @@
 
 
 
+
 <p>In <a href="https://onetriangle.ai/blog/cache-transfer"><em>How do we transfer context between models?</em></a>, OneTriangle explore an interesting idea: a smaller model like Qwen3.5-4B can handle prefill for a bigger model. Since the smaller model needs less compute, this can save a lot of prefill time.</p>
 <p>That got me thinking: if a smaller model can handle prefill, we could do that work with a smaller compute budget and fit in more requests. That could help boost throughput for a given amount of compute.</p>
 <p>I wanted to see whether this idea works in practice, so I started by reproducing the recipe. From there, I tried a few different model pairs and ways of sharing the work:</p>
@@ -819,6 +820,7 @@ logits = model_27b(continuation, cache=cache_27b)</code></pre>
   <title>I reverse engineered baseten’s 2000TPS inference engine</title>
   <link>https://heyyanshuman.com/posts/baseten_2000tps.html</link>
   <description><![CDATA[ 
+
 
 
 
@@ -1640,6 +1642,7 @@ font-style: inherit;">;</span></span></code></pre></div>
   <title>Keeping 32 agents warm on one GPU</title>
   <link>https://heyyanshuman.com/posts/kv_cache_agentic_inference/</link>
   <description><![CDATA[ 
+
 
 
 
@@ -7922,6 +7925,7 @@ font-style: inherit;"># the disk tier; drop for CPU only</span></span></code></p
 
 
 
+
 <!-- Chart data comes from data/*.csv, exported from the evaluation outputs and training log. -->
 <p>First things first, this new model by NVIDIA, <a href="https://huggingface.co/nvidia/Nemotron-Labs-Diffusion-3B">Nemotron-Labs-Diffusion-3B</a>, blew my mind. It can generate text in two ways: one token at a time, like a regular language model (autoregressive, or AR mode), and several tokens at once (diffusion mode). Both modes use the same model weights.</p>
 <p>The speed is what excites me. But I haven’t come across a post-training recipe for diffusion transformers that feels mainstream yet. How do I take one of these fast models and make it better at a task?</p>
@@ -11849,6 +11853,7 @@ Eval settings
 
 
 
+
 <!--
 Render with setup.sh. Charts are pulled from W&B once and cached in data/.
 Needs WANDB_API_KEY / WANDB_ENTITY / WANDB_PROJECT in .env on the first render.
@@ -14004,6 +14009,7 @@ Table&nbsp;1
 
 
 
+
 <p>The code for this chapter lives in <a href="https://github.com/athleticcoder21/inference-book/tree/main/kernels/softmax"><code>kernels/softmax/</code></a>.</p>
 <p>Softmax is a very important part of attention mechanism in transformers. It converts raw attention scores to a probability distribution, where each element in the output is between 0 and 1, and sum of all elements is 1.</p>
 <p>Formally, for an input vector <img src="https://latex.codecogs.com/png.latex?%5Cmathbf%7Bx%7D"> containing <img src="https://latex.codecogs.com/png.latex?N"> elements, Softmax is defined as:</p>
@@ -15315,6 +15321,7 @@ font-style: inherit;">}</span></span></code></pre></div>
 
 
 
+
 <p>Code: <a href="https://github.com/athleticcoder21/inference-book/kernels/gemv">https://github.com/athleticcoder21/inference-book/kernels/gemv</a></p>
 <p>GEMV means GEneral Matrix Vector multiplication. Which is nothing but muliplication of a matrix with a Vector.</p>
 <p>In this worklog, we start from a naive kernel. Once we have done that we study this naive kernel and understand why it is not a performant one. By identifying the bottlenecks, we move on to implement a performant kernel that addresses all the concerns.</p>
@@ -16173,6 +16180,7 @@ font-style: inherit;">}</span></span></code></pre></div>
   <title>Illustrated RLVR</title>
   <link>https://heyyanshuman.com/posts/rlvr.html</link>
   <description><![CDATA[ 
+
 
 
 
@@ -19364,6 +19372,7 @@ font-style: inherit;">float</span></span></code></pre></div>
 
 
 
+
 <p>I’ve been sitting with a question for a while now. Not a technical question. A personal one. What am I, exactly?</p>
 <p>I graduated from NIT Warangal in 2023 with an electronics degree, ended up in software, and within two years found myself staring at Cursor completing my code and thinking — something is wrong here. Not with the tool. With what the tool revealed. The thing I was building my career on was quietly shifting underneath me.</p>
 <p>Most of my peers didn’t see it. Or didn’t want to. I did. So I left my job.</p>
@@ -19418,6 +19427,7 @@ font-style: inherit;">float</span></span></code></pre></div>
   <dc:creator>Anshuman Mishra</dc:creator>
   <link>https://heyyanshuman.com/posts/building_ai_environments_with_verifiers.html</link>
   <description><![CDATA[ 
+
 
 
 
@@ -21665,6 +21675,7 @@ References
 
 
 
+
 <p>It’s been a while since I wrote a blog on slightly technical topic. Today is the day!</p>
 <p>It’s 2025 and LLMs have gained ability to “reason” their way through a tricky math problems. It’s not magic—it’s the result of specialized post-training. While pre-trained LLMs are incredibly knowledgeable, they aren’t born problem-solvers. To get them to excel at complex tasks like mathematical reasoning, we need to fine-tune them.</p>
 <p>In this guide, we’ll learn how to do just that. We’re going to take a powerful base model, <code>Qwen3-1.7B-Base</code>, and teach it to reason using a clever RL technique called GRPO and the speed-boosting Unsloth library. Let’s get started!</p>
@@ -23837,6 +23848,7 @@ Key Takeaways
 
 
 
+
 <p><strong>“Keep it simple”</strong> they said.</p>
 <p>When I was working on an agentic pipeline for a question-answering task on a time-series dataset, the common advice was to just dump the raw data into the language model’s context. In my opinion, that was a flawed approach. Dumping a stream of floating-point numbers into a prompt is a recipe for confusing the model and getting unreliable results.</p>
 <p>So, in this tutorial, we’ll explore a more robust alternative. We will fine-tune a Vision Language Model (VLM), specifically Google’s Gemma 3, for a Visual Question Answering (VQA) task on chart data. We’ll be using the powerful Hugging Face ecosystem, including <code>transformers</code>, <code>datasets</code>, and <code>trl</code>.</p>
@@ -25184,6 +25196,7 @@ font-style: inherit;">"Model Answer:"</span>, output)</span></code></pre></div>
 
 
 
+
 <p>Qwen <a href="https://x.com/Alibaba_Qwen/status/1949412072942612873">just</a> launched so called <strong>breakthrough RL algorithm</strong> and they are calling it <strong>Group Sequence Policy Optimization (GSPO)</strong>. In the paper they published, they demonstrated that GSPO is not just an incremental update; it’s a fundamental fix that leads to more stable, efficient, and powerful LLMs.</p>
 <p>I couldn’t stop myself from reading this paper and share my learnings. So let’s see how it really works!</p>
 <p>Algorithms like Proximal Policy Optimization (PPO) and more recently, Group Relative Policy Optimization (GRPO), have been instrumental. However, as models are getting bigger and more complex day by day, these methods have started to show cracks, often leading to unstable training and catastrophic performance collapses.</p>
@@ -25306,6 +25319,7 @@ Analogy
   <title>Building Production Ready Text-to-SQL Agent from Scratch</title>
   <link>https://heyyanshuman.com/posts/text2sql_agent.html</link>
   <description><![CDATA[ 
+
 
 
 
@@ -25611,6 +25625,7 @@ font-style: inherit;">self</span>.gemini_model.generate_content(full_prompt_for_
 
 
 
+
 <p>In my opinion, the next major advancement in Applied AI won’t come from larger models or more training data, but from agents that can actually learn from experience. For that to happen, a robust memory layer is absolutely essential. In this blog, we’ll delve into why agents need such a memory layer and explore the exciting possibilities this unlocks. But first, to set the context, let’s understand the limitations of current agents:</p>
 <section id="context-window-bottleneck" class="level2">
 <h2 class="anchored" data-anchor-id="context-window-bottleneck">Context Window Bottleneck:</h2>
@@ -25773,6 +25788,7 @@ font-style: inherit;">self</span>.gemini_model.generate_content(full_prompt_for_
 
 
 
+
 <p>This blog post explores the implementation of large language models (LLMs) as operating systems, inspired by <a href="https://twitter.com/karpathy">Andrej Karpathy’s</a> vision of AI resembling an OS, akin to Jarvis from Iron Man. The focus is on practical considerations, proposing an application-level integration for LLMs within a terminal session. A novel approach involves injecting state machines into the decoding process, enabling real-time code execution and interaction. Additionally, this post proposes <strong>Reinforcement Learning by System Feedback (RLSF)</strong>,” a reinforcement learning technique applied to code generation tasks. This method leverages a reward model to evaluate code correctness through Python subprocess execution, enhancing LLM performance. The findings contribute insights into the dynamic control of LLMs and their potential applications beyond coding tasks.</p>
 <p><img src="https://heyyanshuman.com/posts/assets/illustrated_llmos/karpathy_ss.png" class="img-fluid"></p>
 <p><em>Image source: <a href="assets/illustrated_llmos/karpathy_ss.png">[1hr Talk] Intro to Large Language Models by Andrej Karpathy</a></em></p>
@@ -25848,6 +25864,7 @@ font-style: inherit;">self</span>.gemini_model.generate_content(full_prompt_for_
 
 
 
+
 <iframe src="https://wandb.ai/ml-colabs/automatic/reports/Generating-High-quality-Images-with-SD-Next-HuggingFace-Diffusers-and-W-B--Vmlldzo1NTYzMzQy" style="border:none;height:1024px;width:100%">
 <div id="quarto-navigation-envelope" class="hidden">
 <p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyLXRpdGxl">Anshuman Mishra</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXItdGl0bGU=">Anshuman Mishra</span></p>
@@ -25859,6 +25876,19 @@ font-style: inherit;">self</span>.gemini_model.generate_content(full_prompt_for_
 </main> <!-- /main -->
 <script id = "quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -26276,6 +26306,7 @@ font-style: inherit;">self</span>.gemini_model.generate_content(full_prompt_for_
 
 
 
+
 <iframe src="https://wandb.ai/kanpuriyanawab/keras-nlp-x-wandb/reports/Supercharge-KerasNLP-Models-with-Wandb--Vmlldzo1Mjk1NjI2" style="border:none;height:1024px;width:100%">
 <div id="quarto-navigation-envelope" class="hidden">
 <p><span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1zaWRlYmFyLXRpdGxl">Anshuman Mishra</span> <span class="hidden quarto-markdown-envelope-contents" data-render-id="cXVhcnRvLWludC1uYXZiYXItdGl0bGU=">Anshuman Mishra</span></p>
@@ -26287,6 +26318,19 @@ font-style: inherit;">self</span>.gemini_model.generate_content(full_prompt_for_
 </main> <!-- /main -->
 <script id = "quarto-html-after-body" type="application/javascript">
   window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
     const icon = "";
     const anchorJS = new window.AnchorJS();
     anchorJS.options = {
@@ -26700,6 +26744,7 @@ font-style: inherit;">self</span>.gemini_model.generate_content(full_prompt_for_
   <title>Deep Learning in Julia</title>
   <link>https://heyyanshuman.com/posts/flux_is_so_flexible.html</link>
   <description><![CDATA[ 
+
 
 
 
