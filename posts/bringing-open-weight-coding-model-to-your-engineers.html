@@ -1,0 +1,1450 @@
+<!DOCTYPE html>
+<html xmlns="http://www.w3.org/1999/xhtml" lang="en" xml:lang="en"><head>
+
+<meta charset="utf-8">
+<meta name="generator" content="quarto-1.7.31">
+
+<meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+
+<meta name="dcterms.date" content="2026-11-28">
+<meta name="description" content="Designing a cost-conscious coding-agent service for a 100-engineer organization.">
+
+<title>How to Deploy Open-Weight Models for Coding at Your Company – Anshuman Mishra</title>
+<style>
+code{white-space: pre-wrap;}
+span.smallcaps{font-variant: small-caps;}
+div.columns{display: flex; gap: min(4vw, 1.5em);}
+div.column{flex: auto; overflow-x: auto;}
+div.hanging-indent{margin-left: 1.5em; text-indent: -1.5em;}
+ul.task-list{list-style: none;}
+ul.task-list li input[type="checkbox"] {
+  width: 0.8em;
+  margin: 0 0.8em 0.2em -1em; /* quarto-specific, see https://github.com/quarto-dev/quarto-cli/issues/4556 */ 
+  vertical-align: middle;
+}
+/* CSS for syntax highlighting */
+html { -webkit-text-size-adjust: 100%; }
+pre > code.sourceCode { white-space: pre; position: relative; }
+pre > code.sourceCode > span { display: inline-block; line-height: 1.25; }
+pre > code.sourceCode > span:empty { height: 1.2em; }
+.sourceCode { overflow: visible; }
+code.sourceCode > span { color: inherit; text-decoration: inherit; }
+div.sourceCode { margin: 1em 0; }
+pre.sourceCode { margin: 0; }
+@media screen {
+div.sourceCode { overflow: auto; }
+}
+@media print {
+pre > code.sourceCode { white-space: pre-wrap; }
+pre > code.sourceCode > span { text-indent: -5em; padding-left: 5em; }
+}
+pre.numberSource code
+  { counter-reset: source-line 0; }
+pre.numberSource code > span
+  { position: relative; left: -4em; counter-increment: source-line; }
+pre.numberSource code > span > a:first-child::before
+  { content: counter(source-line);
+    position: relative; left: -1em; text-align: right; vertical-align: baseline;
+    border: none; display: inline-block;
+    -webkit-touch-callout: none; -webkit-user-select: none;
+    -khtml-user-select: none; -moz-user-select: none;
+    -ms-user-select: none; user-select: none;
+    padding: 0 4px; width: 4em;
+  }
+pre.numberSource { margin-left: 3em;  padding-left: 4px; }
+div.sourceCode
+  {   }
+@media screen {
+pre > code.sourceCode > span > a:first-child::before { text-decoration: underline; }
+}
+</style>
+
+
+<script src="../site_libs/quarto-nav/quarto-nav.js"></script>
+<link href="../assets/images/favicon.png" rel="icon" type="image/png">
+<script src="../site_libs/clipboard/clipboard.min.js"></script>
+<script src="../site_libs/quarto-html/quarto.js" type="module"></script>
+<script src="../site_libs/quarto-html/tabsets/tabsets.js" type="module"></script>
+<script src="../site_libs/quarto-html/popper.min.js"></script>
+<script src="../site_libs/quarto-html/tippy.umd.min.js"></script>
+<script src="../site_libs/quarto-html/anchor.min.js"></script>
+<link href="../site_libs/quarto-html/tippy.css" rel="stylesheet">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-46f4cc9626f044588a66931b604fc9c8.css" rel="stylesheet" class="quarto-color-scheme" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-dark-46f4cc9626f044588a66931b604fc9c8.css" rel="stylesheet" class="quarto-color-scheme quarto-color-alternate" id="quarto-text-highlighting-styles">
+<link href="../site_libs/quarto-html/quarto-syntax-highlighting-46f4cc9626f044588a66931b604fc9c8.css" rel="stylesheet" class="quarto-color-scheme-extra" id="quarto-text-highlighting-styles">
+<script src="../site_libs/bootstrap/bootstrap.min.js"></script>
+<link href="../site_libs/bootstrap/bootstrap-icons.css" rel="stylesheet">
+<link href="../site_libs/bootstrap/bootstrap-e7be48f2a36eec99aaa50c76701ef22a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme" id="quarto-bootstrap" data-mode="light">
+<link href="../site_libs/bootstrap/bootstrap-dark-97d8918de5b000cf496c2a23ebae960e.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme quarto-color-alternate" id="quarto-bootstrap" data-mode="dark">
+<link href="../site_libs/bootstrap/bootstrap-e7be48f2a36eec99aaa50c76701ef22a.min.css" rel="stylesheet" append-hash="true" class="quarto-color-scheme-extra" id="quarto-bootstrap" data-mode="light">
+<script id="quarto-search-options" type="application/json">{
+  "language": {
+    "search-no-results-text": "No results",
+    "search-matching-documents-text": "matching documents",
+    "search-copy-link-title": "Copy link to search",
+    "search-hide-matches-text": "Hide additional matches",
+    "search-more-match-text": "more match in this document",
+    "search-more-matches-text": "more matches in this document",
+    "search-clear-button-title": "Clear",
+    "search-text-placeholder": "",
+    "search-detached-cancel-button-title": "Cancel",
+    "search-submit-button-title": "Submit",
+    "search-label": "Search"
+  }
+}</script>
+<script async="" src="https://www.googletagmanager.com/gtag/js?id=G-EKSMXY3E8G"></script>
+
+<script type="text/javascript">
+
+window.dataLayer = window.dataLayer || [];
+function gtag(){dataLayer.push(arguments);}
+gtag('js', new Date());
+gtag('config', 'G-EKSMXY3E8G', { 'anonymize_ip': true});
+</script>
+<script>
+(() => {
+  const currentTheme = () =>
+    document.body?.classList.contains("quarto-dark") ? "dark" : "light";
+
+  const syncFrame = (frame) => {
+    const send = () => {
+      frame.contentWindow?.postMessage(
+        { type: "site-theme", theme: currentTheme() },
+        window.location.origin,
+      );
+    };
+    if (frame.dataset.themeBridge !== "ready") {
+      frame.addEventListener("load", send);
+      frame.dataset.themeBridge = "ready";
+    }
+    send();
+  };
+
+  const start = () => {
+    document.querySelectorAll("iframe").forEach(syncFrame);
+    new MutationObserver((changes) => {
+      for (const change of changes) {
+        if (change.type === "attributes") {
+          document.querySelectorAll("iframe").forEach(syncFrame);
+        } else {
+          change.addedNodes.forEach((node) => {
+            if (node instanceof HTMLIFrameElement) syncFrame(node);
+            node.querySelectorAll?.("iframe").forEach(syncFrame);
+          });
+        }
+      }
+    }).observe(document.body, {
+      attributes: true,
+      attributeFilter: ["class"],
+      childList: true,
+      subtree: true,
+    });
+  };
+
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", start, { once: true });
+  } else {
+    start();
+  }
+})();
+</script>
+
+
+<link rel="stylesheet" href="../site.css">
+<meta property="og:title" content="How to Deploy Open-Weight Models for Coding at Your Company – Anshuman Mishra">
+<meta property="og:description" content="Designing a cost-conscious coding-agent service for a 100-engineer organization.">
+<meta property="og:image" content="https://heyyanshuman.com/posts/assets/shared_coding_agent/agent_cost_breakdown.png">
+<meta property="og:site_name" content="Anshuman Mishra">
+<meta property="og:image:alt" content="Two pie charts contrast expected agent costs, dominated by output, with an illustrative API cost dominated by cache reads. The illustration assumes a 100 percent cache hit rate.">
+<meta property="og:image:height" content="461">
+<meta property="og:image:width" content="900">
+<meta name="twitter:title" content="How to Deploy Open-Weight Models for Coding at Your Company – Anshuman Mishra">
+<meta name="twitter:description" content="Designing a cost-conscious coding-agent service for a 100-engineer organization.">
+<meta name="twitter:image" content="https://heyyanshuman.com/posts/assets/shared_coding_agent/agent_cost_breakdown.png">
+<meta name="twitter:creator" content="@athleticKoder">
+<meta name="twitter:card" content="summary">
+<meta name="twitter:image:alt" content="Two pie charts contrast expected agent costs, dominated by output, with an illustrative API cost dominated by cache reads. The illustration assumes a 100 percent cache hit rate.">
+<meta name="twitter:image-height" content="461">
+<meta name="twitter:image-width" content="900">
+</head>
+
+<body class="blog-post quarto-light"><script id="quarto-html-before-body" type="application/javascript">
+    const toggleBodyColorMode = (bsSheetEl) => {
+      const mode = bsSheetEl.getAttribute("data-mode");
+      const bodyEl = window.document.querySelector("body");
+      if (mode === "dark") {
+        bodyEl.classList.add("quarto-dark");
+        bodyEl.classList.remove("quarto-light");
+      } else {
+        bodyEl.classList.add("quarto-light");
+        bodyEl.classList.remove("quarto-dark");
+      }
+    }
+    const toggleBodyColorPrimary = () => {
+      const bsSheetEl = window.document.querySelector("link#quarto-bootstrap:not([rel=disabled-stylesheet])");
+      if (bsSheetEl) {
+        toggleBodyColorMode(bsSheetEl);
+      }
+    }
+    const setColorSchemeToggle = (alternate) => {
+      const toggles = window.document.querySelectorAll('.quarto-color-scheme-toggle');
+      for (let i=0; i < toggles.length; i++) {
+        const toggle = toggles[i];
+        if (toggle) {
+          if (alternate) {
+            toggle.classList.add("alternate");
+          } else {
+            toggle.classList.remove("alternate");
+          }
+        }
+      }
+    };
+    const toggleColorMode = (alternate) => {
+      // Switch the stylesheets
+      const primaryStylesheets = window.document.querySelectorAll('link.quarto-color-scheme:not(.quarto-color-alternate)');
+      const alternateStylesheets = window.document.querySelectorAll('link.quarto-color-scheme.quarto-color-alternate');
+      manageTransitions('#quarto-margin-sidebar .nav-link', false);
+      if (alternate) {
+        // note: dark is layered on light, we don't disable primary!
+        enableStylesheet(alternateStylesheets);
+        for (const sheetNode of alternateStylesheets) {
+          if (sheetNode.id === "quarto-bootstrap") {
+            toggleBodyColorMode(sheetNode);
+          }
+        }
+      } else {
+        disableStylesheet(alternateStylesheets);
+        enableStylesheet(primaryStylesheets)
+        toggleBodyColorPrimary();
+      }
+      manageTransitions('#quarto-margin-sidebar .nav-link', true);
+      // Switch the toggles
+      setColorSchemeToggle(alternate)
+      // Hack to workaround the fact that safari doesn't
+      // properly recolor the scrollbar when toggling (#1455)
+      if (navigator.userAgent.indexOf('Safari') > 0 && navigator.userAgent.indexOf('Chrome') == -1) {
+        manageTransitions("body", false);
+        window.scrollTo(0, 1);
+        setTimeout(() => {
+          window.scrollTo(0, 0);
+          manageTransitions("body", true);
+        }, 40);
+      }
+    }
+    const disableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        stylesheet.rel = 'disabled-stylesheet';
+      }
+    }
+    const enableStylesheet = (stylesheets) => {
+      for (let i=0; i < stylesheets.length; i++) {
+        const stylesheet = stylesheets[i];
+        if(stylesheet.rel !== 'stylesheet') { // for Chrome, which will still FOUC without this check
+          stylesheet.rel = 'stylesheet';
+        }
+      }
+    }
+    const manageTransitions = (selector, allowTransitions) => {
+      const els = window.document.querySelectorAll(selector);
+      for (let i=0; i < els.length; i++) {
+        const el = els[i];
+        if (allowTransitions) {
+          el.classList.remove('notransition');
+        } else {
+          el.classList.add('notransition');
+        }
+      }
+    }
+    const isFileUrl = () => {
+      return window.location.protocol === 'file:';
+    }
+    const hasAlternateSentinel = () => {
+      let styleSentinel = getColorSchemeSentinel();
+      if (styleSentinel !== null) {
+        return styleSentinel === "alternate";
+      } else {
+        return false;
+      }
+    }
+    const setStyleSentinel = (alternate) => {
+      const value = alternate ? "alternate" : "default";
+      if (!isFileUrl()) {
+        window.localStorage.setItem("quarto-color-scheme", value);
+      } else {
+        localAlternateSentinel = value;
+      }
+    }
+    const getColorSchemeSentinel = () => {
+      if (!isFileUrl()) {
+        const storageValue = window.localStorage.getItem("quarto-color-scheme");
+        return storageValue != null ? storageValue : localAlternateSentinel;
+      } else {
+        return localAlternateSentinel;
+      }
+    }
+    const toggleGiscusIfUsed = (isAlternate, darkModeDefault) => {
+      const baseTheme = document.querySelector('#giscus-base-theme')?.value ?? 'light';
+      const alternateTheme = document.querySelector('#giscus-alt-theme')?.value ?? 'dark';
+      let newTheme = '';
+      if(authorPrefersDark) {
+        newTheme = isAlternate ? baseTheme : alternateTheme;
+      } else {
+        newTheme = isAlternate ? alternateTheme : baseTheme;
+      }
+      const changeGiscusTheme = () => {
+        // From: https://github.com/giscus/giscus/issues/336
+        const sendMessage = (message) => {
+          const iframe = document.querySelector('iframe.giscus-frame');
+          if (!iframe) return;
+          iframe.contentWindow.postMessage({ giscus: message }, 'https://giscus.app');
+        }
+        sendMessage({
+          setConfig: {
+            theme: newTheme
+          }
+        });
+      }
+      const isGiscussLoaded = window.document.querySelector('iframe.giscus-frame') !== null;
+      if (isGiscussLoaded) {
+        changeGiscusTheme();
+      }
+    };
+    const authorPrefersDark = false;
+    const darkModeDefault = authorPrefersDark;
+      document.querySelector('link#quarto-text-highlighting-styles.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+      document.querySelector('link#quarto-bootstrap.quarto-color-scheme-extra').rel = 'disabled-stylesheet';
+    let localAlternateSentinel = darkModeDefault ? 'alternate' : 'default';
+    // Dark / light mode switch
+    window.quartoToggleColorScheme = () => {
+      // Read the current dark / light value
+      let toAlternate = !hasAlternateSentinel();
+      toggleColorMode(toAlternate);
+      setStyleSentinel(toAlternate);
+      toggleGiscusIfUsed(toAlternate, darkModeDefault);
+      window.dispatchEvent(new Event('resize'));
+    };
+    // Switch to dark mode if need be
+    if (hasAlternateSentinel()) {
+      toggleColorMode(true);
+    } else {
+      toggleColorMode(false);
+    }
+  </script>
+
+<div id="quarto-search-results"></div>
+<!-- content -->
+<div id="quarto-content" class="quarto-container page-columns page-rows-contents page-layout-article">
+<!-- sidebar -->
+<!-- margin-sidebar -->
+    <div id="quarto-margin-sidebar" class="sidebar margin-sidebar">
+        <nav id="TOC" role="doc-toc" class="toc-active">
+    <h2 id="toc-title">On this page</h2>
+   
+  <ul>
+  <li><a href="#challenges" id="toc-challenges" class="nav-link active" data-scroll-target="#challenges">Challenges</a></li>
+  <li><a href="#setup" id="toc-setup" class="nav-link" data-scroll-target="#setup">Setup</a></li>
+  <li><a href="#what-are-we-optimizing-for" id="toc-what-are-we-optimizing-for" class="nav-link" data-scroll-target="#what-are-we-optimizing-for">What are we optimizing for?</a></li>
+  <li><a href="#reuse-context" id="toc-reuse-context" class="nav-link" data-scroll-target="#reuse-context">Why are we reading the same history again?</a></li>
+  <li><a href="#use-tool-waits" id="toc-use-tool-waits" class="nav-link" data-scroll-target="#use-tool-waits">While the test runs, who is using the TPU?</a></li>
+  <li><a href="#retained-history" id="toc-retained-history" class="nav-link" data-scroll-target="#retained-history">What if the compute is free but the memory is full?</a></li>
+  <li><a href="#shared-load" id="toc-shared-load" class="nav-link" data-scroll-target="#shared-load">How many active sessions fit on this slice?</a></li>
+  <li><a href="#choose-a-change" id="toc-choose-a-change" class="nav-link" data-scroll-target="#choose-a-change">Which change helps the engineer?</a></li>
+  <li><a href="#check-the-fleet" id="toc-check-the-fleet" class="nav-link" data-scroll-target="#check-the-fleet">What would we recommend to the company?</a></li>
+  <li><a href="#methodology" id="toc-methodology" class="nav-link" data-scroll-target="#methodology">Methodology &amp; limits</a></li>
+  <li><a href="#system-scorecard" id="toc-system-scorecard" class="nav-link" data-scroll-target="#system-scorecard">What can we offer the company so far?</a></li>
+  </ul>
+</nav>
+    </div>
+<!-- main -->
+<main class="content" id="quarto-document-content">
+
+<nav class="site-nav">
+  <a class="site-brand" href="../" aria-label="Anshuman Mishra home">am.</a>
+  <div class="site-links">
+    <a href="../writing.html">Writing</a>
+    <a href="../work.html">Work</a>
+    <a href="../projects.html">Projects</a>
+    <a href="../talks.html">Talks</a>
+    <a href="https://github.com/kanpuriyanawab" aria-label="GitHub">
+      <svg viewbox="0 0 97.707 97.707" aria-hidden="true">
+        <path fill-rule="evenodd" clip-rule="evenodd" d="M48.854 0C21.839 0 0 22 0 49.217c0 21.756 13.993 40.172 33.405 46.69 2.427.49 3.316-1.059 3.316-2.362 0-1.141-.08-5.052-.08-9.127-13.59 2.934-16.42-5.867-16.42-5.867-2.184-5.704-5.42-7.17-5.42-7.17-4.448-3.015.324-3.015.324-3.015 4.934.326 7.523 5.052 7.523 5.052 4.367 7.496 11.404 5.378 14.235 4.074.404-3.178 1.699-5.378 3.074-6.6-10.839-1.141-22.243-5.378-22.243-24.283 0-5.378 1.94-9.778 5.014-13.2-.485-1.222-2.184-6.275.486-13.038 0 0 4.125-1.304 13.426 5.052a46.97 46.97 0 0 1 12.214-1.63c4.125 0 8.33.571 12.213 1.63 9.302-6.356 13.427-5.052 13.427-5.052 2.67 6.763.97 11.816.485 13.038 3.155 3.422 5.015 7.822 5.015 13.2 0 18.905-11.404 23.06-22.324 24.283 1.78 1.548 3.316 4.481 3.316 9.126 0 6.6-.08 11.897-.08 13.526 0 1.304.89 2.853 3.316 2.364 19.412-6.52 33.405-24.935 33.405-46.691C97.707 22 75.788 0 48.854 0z"></path>
+      </svg>
+    </a>
+  </div>
+</nav>
+
+<header id="title-block-header" class="quarto-title-block default">
+<div class="quarto-title">
+<h1 class="title">How to Deploy Open-Weight Models for Coding at Your Company</h1>
+  <div class="quarto-categories">
+    <div class="quarto-category">LLMs</div>
+    <div class="quarto-category">Inference</div>
+    <div class="quarto-category">TPUs</div>
+  </div>
+  </div>
+
+<div>
+  <div class="description">
+    Designing a cost-conscious coding-agent service for a 100-engineer organization.
+  </div>
+</div>
+
+
+<div class="quarto-title-meta">
+
+    
+    <div>
+    <div class="quarto-title-meta-heading">Published</div>
+    <div class="quarto-title-meta-contents">
+      <p class="date">November 28, 2026</p>
+    </div>
+  </div>
+  
+    
+  </div>
+  
+
+
+</header>
+
+
+<blockquote class="blockquote">
+<p><strong>Note:</strong> We thank the Google Developer Experts (GDE) program for sponsoring the TPU credits used in this investigation.</p>
+</blockquote>
+<p>In this blog, we’ll work through how to build an inference system for a company with 100 engineers, so they can use coding agents and have a good experience within a modest hardware budget. At first, this might sound as simple as starting an inference server with vLLM and pointing a coding client at it. That gives us a model endpoint, but serving coding agents across a team brings its own set of challenges.</p>
+<section id="challenges" class="level2">
+<h2 class="anchored" data-anchor-id="challenges">Challenges</h2>
+<p>Coding agents alternate between asking the model for help and doing work in the repository—reading files, running tests, and waiting for tools to finish. When a team shares one endpoint, that rhythm brings a few things for us to work through:</p>
+<ul>
+<li><strong>Long conversations use memory.</strong> A resumed turn brings back earlier messages, file contents, and tool results. The KV cache lets the model reuse some of that work, but the cached state takes up TPU memory (HBM). Keeping more histories can make an agent’s return quicker, but leaves less memory for other sessions. Evicting a history frees memory, but means more input work when that agent returns. This mainly affects resume time and compute used per session.</li>
+<li><strong>Tool waits leave HBM occupied while FLOPs sit idle.</strong> When an agent is waiting for a test, its KV cache may remain in HBM even though the TPU is doing no generation for it. Another request can use that spare compute. If it is still running when the waiting agent comes back, the returning request queues. Filling the compute gap can improve hardware use, but may hurt resume time and streaming smoothness.</li>
+<li><strong>Demand comes in waves, with different context sizes.</strong> One hundred engineers do not send requests at a constant rate. Several agents may return at once, and a long history takes more memory and input processing than a short one. A burst can build a queue or crowd the memory pools, affecting failed requests and resume time.</li>
+<li><strong>More tokens per second can still feel slower.</strong> Aggregate throughput does not tell us how long one engineer waits after a tool finishes, how long the complete next action takes, or whether the stream pauses. We need to track those separately.</li>
+<li><strong>A faster setting can change the work.</strong> Shortening the output limit or reducing reasoning may make a response finish sooner, but it can also leave a coding task incomplete. We need to improve the service while keeping the selected model behavior intact.</li>
+</ul>
+</section>
+<section id="setup" class="level2">
+<h2 class="anchored" data-anchor-id="setup">Setup</h2>
+<p>We will keep the model and its reasoning setting fixed as we work through the serving questions. Our starting point is the <code>Qwen/Qwen3.8-27B</code> checkpoint, running with medium reasoning on a four-chip v6e 2×2 slice. The model server exposes an OpenAI-compatible API for the coding client. The notes here record the machine, checkpoint, and serving settings so each comparison has a clear starting point.</p>
+<p>Our first measurements used a Tokyo VM; when that machine was unavailable, we continued on a replacement four-chip v6e VM in the Netherlands. On the replacement, downloading the checkpoint took about 20 seconds and loading its shards took 2.71 seconds. Compilation dominated startup: from the replacement VM’s recorded start to the first contract response was about <strong>12 minutes</strong>, including installation and checkpoint download. That’s a useful consideration for any plan to stop the service overnight; it is one observed startup, not a guaranteed restart time.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Setup on our v6e 2×2 TPU VM">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-1-contents" aria-controls="callout-1" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Setup on our v6e 2×2 TPU VM
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-1" class="callout-1-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="inspecting-the-machine" class="level3 unlisted">
+<h3 class="unlisted anchored" data-anchor-id="inspecting-the-machine">Inspecting the machine</h3>
+<p>Before installing anything, we inspect the machine and accelerator available to the model server:</p>
+<div class="sourceCode" id="cb1"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb1-1"><a href="#cb1-1" aria-hidden="true" tabindex="-1"></a><span class="fu">cat</span> /etc/os-release</span>
+<span id="cb1-2"><a href="#cb1-2" aria-hidden="true" tabindex="-1"></a><span class="ex">python3</span> <span class="at">--version</span></span>
+<span id="cb1-3"><a href="#cb1-3" aria-hidden="true" tabindex="-1"></a><span class="fu">df</span> <span class="at">-h</span> / /dev/shm</span>
+<span id="cb1-4"><a href="#cb1-4" aria-hidden="true" tabindex="-1"></a><span class="fu">free</span> <span class="at">-h</span></span>
+<span id="cb1-5"><a href="#cb1-5" aria-hidden="true" tabindex="-1"></a><span class="ex">lsblk</span> <span class="at">-f</span></span>
+<span id="cb1-6"><a href="#cb1-6" aria-hidden="true" tabindex="-1"></a><span class="ex">lspci</span> <span class="at">-nn</span></span>
+<span id="cb1-7"><a href="#cb1-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb1-8"><a href="#cb1-8" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsS</span> <span class="at">-H</span> Metadata-Flavor:Google <span class="dt">\</span></span>
+<span id="cb1-9"><a href="#cb1-9" aria-hidden="true" tabindex="-1"></a>  http://metadata.google.internal/computeMetadata/v1/instance/machine-type</span>
+<span id="cb1-10"><a href="#cb1-10" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsS</span> <span class="at">-H</span> Metadata-Flavor:Google <span class="dt">\</span></span>
+<span id="cb1-11"><a href="#cb1-11" aria-hidden="true" tabindex="-1"></a>  http://metadata.google.internal/computeMetadata/v1/instance/attributes/accelerator-type</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The metadata reports <code>ct6e-standard-4t</code> and <code>v6e-4</code>. The PCI listing shows four Google accelerator devices. This is our four-chip v6e slice; the runtime check shortly will show the 2×2 device coordinates.</p>
+<p>The machine is running Ubuntu 22.04.5 with Python 3.10.12. It has about 708 GiB of host memory, but the root filesystem is only 9.6 GiB, with about 6.5 GiB free at inspection time.</p>
+<p>That last detail changes the setup immediately. The checkpoint alone is much larger than the free boot disk. Host memory and accelerator memory are also different things: the large number from <code>free -h</code> does not tell us how much model state fits on the TPU.</p>
+<p>For this initial setup, we put the environment, package cache, and model download in a task-specific directory on <code>/dev/shm</code>, which has about 355 GiB available. This is a temporary, memory-backed location. Its contents disappear after a reboot. Logs and the dependency lock go under our home directory so that the setup record survives.</p>
+<p>A repeatable deployment will need durable model storage or a startup download step. We have not provisioned another disk or another TPU slice for this setup.</p>
+</section>
+<section id="installing-the-serving-runtime" class="level3 unlisted">
+<h3 class="unlisted anchored" data-anchor-id="installing-the-serving-runtime">Installing the serving runtime</h3>
+<p>We start with vLLM JAX, distributed through the <code>vllm-tpu</code> package. The <a href="https://docs.vllm.ai/projects/vllm-jax/en/latest/getting_started/quickstart/">current quickstart</a> requires Python 3.11 or newer, so the machine’s Python 3.10 is not enough.</p>
+<p>We install <code>uv</code>, then ask it to create an isolated Python 3.12 environment. These are the commands used on the VM:</p>
+<div class="sourceCode" id="cb2"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb2-1"><a href="#cb2-1" aria-hidden="true" tabindex="-1"></a><span class="ex">curl</span> <span class="at">-fsSL</span> https://astral.sh/uv/install.sh <span class="kw">|</span> <span class="dt">\</span></span>
+<span id="cb2-2"><a href="#cb2-2" aria-hidden="true" tabindex="-1"></a>  <span class="fu">env</span> UV_INSTALL_DIR=/home/anshumanmishra/.local/bin sh</span>
+<span id="cb2-3"><a href="#cb2-3" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-4"><a href="#cb2-4" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /dev/shm/tpu-agent-service/tmp</span>
+<span id="cb2-5"><a href="#cb2-5" aria-hidden="true" tabindex="-1"></a><span class="fu">mkdir</span> <span class="at">-p</span> /home/anshumanmishra/tpu-agent-service/evidence</span>
+<span id="cb2-6"><a href="#cb2-6" aria-hidden="true" tabindex="-1"></a><span class="fu">chmod</span> 700 /dev/shm/tpu-agent-service</span>
+<span id="cb2-7"><a href="#cb2-7" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-8"><a href="#cb2-8" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">UV_CACHE_DIR</span><span class="op">=</span>/dev/shm/tpu-agent-service/uv-cache</span>
+<span id="cb2-9"><a href="#cb2-9" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">TMPDIR</span><span class="op">=</span>/dev/shm/tpu-agent-service/tmp</span>
+<span id="cb2-10"><a href="#cb2-10" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-11"><a href="#cb2-11" aria-hidden="true" tabindex="-1"></a><span class="ex">/home/anshumanmishra/.local/bin/uv</span> venv <span class="at">--python</span> 3.12 <span class="dt">\</span></span>
+<span id="cb2-12"><a href="#cb2-12" aria-hidden="true" tabindex="-1"></a>  /dev/shm/tpu-agent-service/venv</span>
+<span id="cb2-13"><a href="#cb2-13" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb2-14"><a href="#cb2-14" aria-hidden="true" tabindex="-1"></a><span class="ex">/home/anshumanmishra/.local/bin/uv</span> pip install <span class="dt">\</span></span>
+<span id="cb2-15"><a href="#cb2-15" aria-hidden="true" tabindex="-1"></a>  <span class="at">--python</span> /dev/shm/tpu-agent-service/venv/bin/python <span class="dt">\</span></span>
+<span id="cb2-16"><a href="#cb2-16" aria-hidden="true" tabindex="-1"></a>  vllm-tpu==0.33.0 <span class="dt">\</span></span>
+<span id="cb2-17"><a href="#cb2-17" aria-hidden="true" tabindex="-1"></a>  <span class="op">&gt;</span> /home/anshumanmishra/tpu-agent-service/evidence/install.log <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><code>uv</code> selected Python 3.12.16. The installation completed. We then checked whether the environment could import the serving runtime and discover the TPUs:</p>
+<div class="sourceCode" id="cb3"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb3-1"><a href="#cb3-1" aria-hidden="true" tabindex="-1"></a><span class="ex">/dev/shm/tpu-agent-service/venv/bin/python</span> <span class="at">-</span> <span class="op">&lt;&lt;'PY'</span></span>
+<span id="cb3-2"><a href="#cb3-2" aria-hidden="true" tabindex="-1"></a><span class="st">import importlib.metadata as metadata</span></span>
+<span id="cb3-3"><a href="#cb3-3" aria-hidden="true" tabindex="-1"></a><span class="st">import jax</span></span>
+<span id="cb3-4"><a href="#cb3-4" aria-hidden="true" tabindex="-1"></a><span class="st">import vllm</span></span>
+<span id="cb3-5"><a href="#cb3-5" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb3-6"><a href="#cb3-6" aria-hidden="true" tabindex="-1"></a><span class="st">print('vllm', vllm.__version__)</span></span>
+<span id="cb3-7"><a href="#cb3-7" aria-hidden="true" tabindex="-1"></a><span class="st">print('tpu-inference', metadata.version('tpu-inference'))</span></span>
+<span id="cb3-8"><a href="#cb3-8" aria-hidden="true" tabindex="-1"></a><span class="st">print(jax.devices())</span></span>
+<span id="cb3-9"><a href="#cb3-9" aria-hidden="true" tabindex="-1"></a><span class="op">PY</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The output was:</p>
+<pre class="text"><code>vllm 0.33.0
+tpu-inference 0.33.0
+[TpuDevice(id=0, process_index=0, coords=(0,0,0), core_on_chip=0),
+ TpuDevice(id=1, process_index=0, coords=(1,0,0), core_on_chip=0),
+ TpuDevice(id=2, process_index=0, coords=(0,1,0), core_on_chip=0),
+ TpuDevice(id=3, process_index=0, coords=(1,1,0), core_on_chip=0)]</code></pre>
+<p>This setup check established that the runtime imports and JAX sees four devices in a 2×2 arrangement. We subsequently verified streaming and a small live tool loop, as described above.</p>
+<p>We also save the complete resolved package set. A top-level version is useful, but it does not pin all the dependencies that were installed with it:</p>
+<div class="sourceCode" id="cb5"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb5-1"><a href="#cb5-1" aria-hidden="true" tabindex="-1"></a><span class="ex">/home/anshumanmishra/.local/bin/uv</span> pip freeze <span class="dt">\</span></span>
+<span id="cb5-2"><a href="#cb5-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--python</span> /dev/shm/tpu-agent-service/venv/bin/python <span class="dt">\</span></span>
+<span id="cb5-3"><a href="#cb5-3" aria-hidden="true" tabindex="-1"></a>  <span class="op">&gt;</span> /home/anshumanmishra/tpu-agent-service/evidence/requirements.lock</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+</section>
+<section id="downloading-the-model-checkpoint" class="level3 unlisted">
+<h3 class="unlisted anchored" data-anchor-id="downloading-the-model-checkpoint">Downloading the model checkpoint</h3>
+<p>We use the <code>Qwen/Qwen3.8-27B</code> checkpoint:</p>
+<p>The actual download command was:</p>
+<div class="sourceCode" id="cb6"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb6-1"><a href="#cb6-1" aria-hidden="true" tabindex="-1"></a><span class="bu">export</span> <span class="va">HF_HOME</span><span class="op">=</span>/dev/shm/tpu-agent-service/hf</span>
+<span id="cb6-2"><a href="#cb6-2" aria-hidden="true" tabindex="-1"></a></span>
+<span id="cb6-3"><a href="#cb6-3" aria-hidden="true" tabindex="-1"></a><span class="ex">/dev/shm/tpu-agent-service/venv/bin/hf</span> download Qwen/Qwen3.8-27B <span class="dt">\</span></span>
+<span id="cb6-4"><a href="#cb6-4" aria-hidden="true" tabindex="-1"></a>  <span class="op">&gt;</span> /home/anshumanmishra/tpu-agent-service/evidence/download.log <span class="dv">2</span><span class="op">&gt;&amp;</span><span class="dv">1</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The download completed, and the Hugging Face cache occupied about 52 GiB according to <code>du -sh</code>. That is a disk-usage observation, not a measurement of accelerator memory consumption.</p>
+<p>The <a href="https://huggingface.co/Qwen/Qwen3.8-27B/blob/main/config.json">checkpoint configuration</a> identifies a hybrid model: 64 language layers, with 16 full-attention layers and 48 linear-attention layers. This will matter when we test retained state. We cannot establish correct caching for this model by checking only the full-attention cache.</p>
+</section>
+<section id="client-interface" class="level3 unlisted">
+<h3 class="unlisted anchored" data-anchor-id="client-interface">Client interface</h3>
+<p>The model server exposes an OpenAI-compatible Chat Completions API under the served model name <code>qwen-tpu</code>. The coding client needs the server endpoint and model name; repository tools continue to run in the coding client.</p>
+<p>Stopping the model worker does not release the TPU VM allocation. At the end of a measurement block, we export the evidence and stop the VM if there is no next experiment ready. A restart may require rebuilding the temporary environment and downloading the weights again; that is part of the setup allowance, not hidden experiment time.</p>
+</section>
+</div>
+</div>
+</div>
+<div class="callout callout-style-default callout-note callout-titled" title="Baseline server configuration">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-2-contents" aria-controls="callout-2" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Baseline server configuration
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-2" class="callout-2-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p><strong>Worker:</strong> vLLM TPU 0.33.0 and TPU inference 0.33.0; Qwen3.8-27B checkpoint; four chips with tensor parallelism 4.</p>
+<p><strong>Engine baseline:</strong> 32,768-token maximum sequence; 8 simultaneous engine sequences; 8,192-token batched-prefill budget; memory utilization setting 0.85; prefix caching enabled. Image and video limits are zero. We use the <code>qwen3_coder</code> tool parser and <code>qwen3</code> reasoning parser, as in the <a href="https://github.com/vllm-project/recipes/blob/main/models/Qwen/Qwen3.8-27B.yaml">vLLM Qwen3.8-27B recipe</a>. The earlier smoke test used the <code>qwen3_xml</code> name; <a href="https://github.com/vllm-project/vllm/blob/v0.33.0/vllm/tool_parsers/__init__.py">vLLM TPU 0.33.0 maps both names to the same parser</a>, and our launch configuration now uses <code>qwen3_coder</code>.</p>
+<p><strong>Server launch command:</strong> this is the command from <code>deploy/worker.sh</code>, using the model repository name for readability. The worker uses the downloaded checkpoint and the cache setting selected for each run.</p>
+<div class="sourceCode" id="cb7"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb7-1"><a href="#cb7-1" aria-hidden="true" tabindex="-1"></a><span class="ex">/dev/shm/tpu-agent-service/venv/bin/vllm</span> serve Qwen/Qwen3.8-27B <span class="dt">\</span></span>
+<span id="cb7-2"><a href="#cb7-2" aria-hidden="true" tabindex="-1"></a>  <span class="at">--served-model-name</span> qwen-tpu <span class="dt">\</span></span>
+<span id="cb7-3"><a href="#cb7-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--host</span> 127.0.0.1 <span class="at">--port</span> 8000 <span class="dt">\</span></span>
+<span id="cb7-4"><a href="#cb7-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--tensor-parallel-size</span> 4 <span class="at">--dtype</span> bfloat16 <span class="dt">\</span></span>
+<span id="cb7-5"><a href="#cb7-5" aria-hidden="true" tabindex="-1"></a>  <span class="at">--kv-cache-dtype</span> bfloat16 <span class="dt">\</span></span>
+<span id="cb7-6"><a href="#cb7-6" aria-hidden="true" tabindex="-1"></a>  <span class="at">--language-model-only</span> <span class="at">--limit-mm-per-prompt</span> <span class="st">'{"image":0,"video":0}'</span> <span class="dt">\</span></span>
+<span id="cb7-7"><a href="#cb7-7" aria-hidden="true" tabindex="-1"></a>  <span class="at">--max-model-len</span> 32768 <span class="at">--max-num-seqs</span> 8 <span class="dt">\</span></span>
+<span id="cb7-8"><a href="#cb7-8" aria-hidden="true" tabindex="-1"></a>  <span class="at">--max-num-batched-tokens</span> 8192 <span class="dt">\</span></span>
+<span id="cb7-9"><a href="#cb7-9" aria-hidden="true" tabindex="-1"></a>  <span class="at">--gpu-memory-utilization</span> 0.85 <span class="dt">\</span></span>
+<span id="cb7-10"><a href="#cb7-10" aria-hidden="true" tabindex="-1"></a>  <span class="at">--enable-prefix-caching</span> <span class="dt">\</span></span>
+<span id="cb7-11"><a href="#cb7-11" aria-hidden="true" tabindex="-1"></a>  <span class="at">--enable-auto-tool-choice</span> <span class="at">--tool-call-parser</span> qwen3_coder <span class="dt">\</span></span>
+<span id="cb7-12"><a href="#cb7-12" aria-hidden="true" tabindex="-1"></a>  <span class="at">--reasoning-parser</span> qwen3 <span class="dt">\</span></span>
+<span id="cb7-13"><a href="#cb7-13" aria-hidden="true" tabindex="-1"></a>  <span class="at">--default-chat-template-kwargs</span> <span class="st">'{"enable_thinking":true,"preserve_thinking":true,"reasoning_effort":"medium"}'</span></span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p><strong>Precision:</strong> BF16 weights and attention cache. The recorded hybrid-state allocation uses BF16 and FP32 arrays. We do not quantize any of them in this study.</p>
+<p><strong>Generation:</strong> medium reasoning; thinking enabled and preserved; temperature 1.0; top-p 0.95; top-k 20; min-p 0; presence penalty 0; repetition penalty 1.0. The default output allowance is 2,048 tokens, including reasoning. Reaching it is an incomplete action. Collision and shared-session comparisons use the same allowance in both arms; any truncation stays visible.</p>
+<p><strong>Clients:</strong> up to eight requests in flight for the small probes; the planned shared-session comparison raises this to sixteen while leaving the baseline engine sequence limit at eight, so client throttling does not hide the engine queue. Requests have a 90-second deadline inside the shorter whole-experiment deadline. Each live task has its own turn and wall-time caps. No automatic retry, silent fallback or history compaction is allowed. A failed request aborts its dependent continuation; independent offered sessions remain accounted for.</p>
+<p><strong>Cache state:</strong> <code>/reset_prefix_cache</code> returned 404 in the earlier runs. We do not assume a reset works. Before comparisons, we verify isolated cache namespaces with a repeated-prefix and a distinct-namespace control. Both attention reuse and hybrid-state association must respect the namespace. If that is unsupported, we revise the cache-conditioning/restart plan offline and charge its time to the allocation limit. Unknown or mismatched initial cache state blocks a causal comparison.</p>
+<p><strong>Evidence:</strong> one full JSON per completed or incomplete session, incremental request records, complete finish reasons, actual token counts, tool events, queue events and telemetry timestamps. Every experiment records planned, attempted, completed, failed, truncated, cancelled, aborted and unoffered-by-budget work separately. A request that never dispatches can still violate the offered-work target.</p>
+<p>These are the baseline settings; candidate changes and load-specific client limits are declared in the methodology appendix. Any planned facility not yet implemented—particularly cache namespace isolation and hybrid-pool attribution—is a prerequisite, not an accomplished setup step.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="what-are-we-optimizing-for" class="level2">
+<h2 class="anchored" data-anchor-id="what-are-we-optimizing-for">What are we optimizing for?</h2>
+<p>We want the service to help engineers get back to useful work, while making effective use of the hardware. These are our starting objectives and guardrails. The numerical targets are for the demo; they are not results yet or requirements set by a company.</p>
+<ul>
+<li><strong>Coding behavior guardrail:</strong> the chosen model’s existing coding benchmarks are our quality reference. We are not repeating that evaluation here. A serving change must still produce valid tool calls and complete actions, and pass the existing checks on our live coding task; a truncated response does not count as complete work.</li>
+<li><strong>Warm-resume latency:</strong> for interactive turns with up to 32 Ki tokens of context and 2 Ki tokens of new input, our starting target is visible progress within two seconds on at least 95% of warm resumes. We will also report first-token time and time to the next complete tool call or actionable answer. Initial turns and longer contexts are reported separately.</li>
+<li><strong>Streaming smoothness:</strong> we will report the 95th-percentile gap between visible response chunks and the share of responses with any gap longer than one second. We will also keep client-visible timing separate from the server’s token timings.</li>
+<li><strong>Peak-load reliability:</strong> at the declared busy-hour load, our starting target is for at least 99% of offered turns to complete without rejection, timeout, or service failure. We will report queue age and latency, and separately check the effect of one worker becoming unavailable.</li>
+<li><strong>Compute efficiency:</strong> for a fixed workload that meets the experience targets, we will count all allocated TPU chip-hours, including setup, idle periods, failures, and spare capacity. Until we have enough live coding-task outcomes to calculate cost per successful task, we will report cost per replay session that meets the latency targets as an interim measure.</li>
+</ul>
+<div id="one-working-agent" class="callout callout-style-default callout-note callout-titled">
+<div class="callout-header d-flex align-content-center">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Note
+</div>
+</div>
+<div class="callout-body-container callout-body">
+<p>Let’s follow one small coding task through the client, model and repository tools.</p>
+</div>
+</div>
+<iframe id="request-lifecycle" class="request-lifecycle-frame" src="assets/shared_coding_agent/request_lifecycle.html" title="One coding task moving between the client, model and repository tools" style="width:100%;height:720px;border:0" loading="lazy">
+</iframe>
+<p>As we can see, an agent can stop asking the model while its tool runs, even as its cached conversation may still occupy TPU memory. In this small task, the next step began <strong>0.74 to 5.25 seconds</strong> after a tool finished. Five observations are not enough to estimate a p95 or explain the slowest gap. Let’s look at the conversation each resumed request carries back to the model.</p>
+</section>
+<section id="reuse-context" class="level2">
+<h2 class="anchored" data-anchor-id="reuse-context">Why are we reading the same history again?</h2>
+<p>Every return from a tool is another model request. The engineer may have typed one sentence, but the next request contains much more: the original question, files, earlier reasoning, tool calls and their results. Most of it has already passed through the model.</p>
+<p>This is why the following picture matters.</p>
+<div id="fig-agent-cost" class="quarto-float quarto-figure quarto-figure-center anchored" alt="Two pie charts contrast expected agent costs, dominated by output, with an illustrative API cost dominated by cache reads. The illustration assumes a 100 percent cache hit rate.">
+<figure class="quarto-float quarto-float-fig figure">
+<div aria-describedby="fig-agent-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+<img src="assets/shared_coding_agent/agent_cost_breakdown.png" class="img-fluid figure-img" alt="Two pie charts contrast expected agent costs, dominated by output, with an illustrative API cost dominated by cache reads. The illustration assumes a 100 percent cache hit rate.">
+</div>
+<figcaption class="quarto-float-caption-bottom quarto-float-caption quarto-float-fig" id="fig-agent-cost-caption-0ceaefa1-69ba-4598-a22c-09a6ac19f8ca">
+Figure&nbsp;1: Illustrative API cost composition: repeated cached input dominates the right-hand chart. These are pricing-model assumptions, not measurements of our TPU service.
+</figcaption>
+</figure>
+</div>
+<p>The <a href="https://www.completeskeptic.com/p/kv-cache-rules-everything-around">source article by Diogo</a> asks how repeated history affects an agent’s API cost. Its example assumes perfect cache hits and particular API prices. Our endpoint’s hardware cost accrues over time, so we need to understand what the accelerator is doing throughout an agent session.</p>
+<p>If the engine keeps a reusable representation of the earlier history, the next request can avoid processing that prefix again. We still need to process the new result and generate a response. Reuse should therefore remove one part of the wait, rather than make the whole response free.</p>
+<p>Our first check suggested reuse could save input work, but visible response times still varied. So we made the comparison more controlled: keep the follow-up fixed and change only whether its earlier history is reusable.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Initial reuse check">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-4-contents" aria-controls="callout-4" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Initial reuse check
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-4" class="callout-4-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Our first small comparison shows why that distinction matters. With roughly 8 Ki tokens of history, the first generated event arrived in 0.57–0.73 seconds with caching enabled, versus 0.92–0.99 seconds with caching disabled. That is consistent with saved input processing.</p>
+<p>But visible output was less tidy: 0.77–1.72 seconds with caching, versus 1.11–1.39 seconds without it. The model generated different amounts of reasoning, and the arms ran separately. Three observations cannot establish a visible speedup. We have evidence of reuse, and a better question to ask next: <strong>how much of the engineer’s wait can reuse actually remove?</strong></p>
+</div>
+</div>
+</div>
+<p>Let’s try the same follow-up at three context lengths. We keep the conversation and tool result the same, then use a fresh cache key for the second request. The server’s prefix counter tells us whether the earlier input was reused. We ran two pairs at each length on our replacement v6e slice.</p>
+<iframe src="assets/shared_coding_agent/reuse_measured.html" title="Measured visible progress for paired cached and fresh-key follow-ups" style="width:100%;height:390px;border:0" loading="lazy">
+</iframe>
+<p>The longer-context pairs show why keeping history can help. The exception is just as useful: a cached request can still wait on reasoning and generation. Saving input work removes one part of the engineer’s wait.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Paired reuse observations">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-5-contents" aria-controls="callout-5" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Paired reuse observations
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-5" class="callout-5-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>At 28 Ki, the two saved-history requests became visible in <strong>1.16–1.20 seconds</strong>; the fresh-key requests took <strong>2.68–2.72 seconds</strong>. The saved requests each reused 28,656 input tokens according to the server counter. That’s a useful improvement in this small comparison.</p>
+<p>But look at the first 16 Ki pair: the saved-history request took <strong>4.03 seconds</strong> to show visible output, despite reusing 16,368 tokens. It generated 249 tokens in total; its fresh-key partner generated 83. Reusing input helps, and we still need to account for the model’s reasoning and output when we ask whether the engineer gets a timely next action. Two pairs per length are a diagnostic, not a p95.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="use-tool-waits" class="level2">
+<h2 class="anchored" data-anchor-id="use-tool-waits">While the test runs, who is using the TPU?</h2>
+<p>When a test is running, its agent may leave history in TPU memory while another engineer uses the compute. That is how sharing can help us serve a team on a modest slice.</p>
+<iframe src="assets/shared_coding_agent/tool_wait_theory.html" title="How other developers can use a tool pause while history occupies memory" style="width:100%;height:470px;border:0" loading="lazy">
+</iframe>
+<p>The awkward moment is when the test finishes. Another agent may still be generating, or a new request may be processing a large repository. Can our returning agent get moving without interrupting everyone else’s stream?</p>
+<iframe src="assets/shared_coding_agent/return_deadline.html" title="Illustrative timeline of another request overlapping a tool wait" style="width:100%;height:600px;border:0" loading="lazy">
+</iframe>
+<p>Let’s make that return awkward on purpose: keep three responses streaming, add a large cold request, then bring our waiting agent back. We use the same saved continuation for both batch settings.</p>
+<iframe src="assets/shared_coding_agent/measured_results.html?view=collision" title="Measured collision comparison" style="width:100%;height:470px;border:0" loading="lazy">
+</iframe>
+<p>The shorter stream gaps make smaller batches worth investigating. The returning agent itself barely changed in this pair, so we shouldn’t promise the company a faster resume from this setting alone.</p>
+<p>We also checked that our trigger really placed the resumed request alongside cold prefill in the scheduler. It did after we moved a client-side token audit out of the timed window. The distinction matters: a convincing-looking timeline is useful only if the recorded events support it.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Collision measurements and trigger verification">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-6-contents" aria-controls="callout-6" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Collision measurements and trigger verification
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-6" class="callout-6-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>We already saw two short requests fit inside an assigned pause. Our next comparison makes the overlap harder: we introduce a cold 24 Ki-token request while other agents are streaming, and release a waiting agent during that overlap. We measure whether the cold input slows their streams or delays the returning agent. If it does, we compare the baseline with one smaller prefill chunk budget.</p>
+<p>With caching disabled, we tried this once with three active streams. All three were still running when we sent the cold request and the returning agent’s follow-up. The follow-up reached visible output in <strong>1.75 seconds</strong> and returned the correct marker; the longest visible chunk gap among the three streams was <strong>0.45 seconds</strong>. All six requests, including the seed, completed. The timing shows overlapping requests; we could not observe the exact prefill interval, so we cannot yet say which part of the cold request overlapped. An earlier version of the probe hit the output limit on all three background responses, and remains recorded as incomplete.</p>
+<p>We then saved one generated tool call and its result, so both scheduling settings received exactly the same returning-agent input. Both five-request arms completed. With the smaller 4,096-token budget, the returning agent became visible in <strong>1.85 seconds</strong> and completed its next action in <strong>2.01 seconds</strong>. With 8,192, those times were <strong>1.86 and 2.10 seconds</strong>. The longest visible gap in the three background streams was <strong>0.21 versus 0.42 seconds</strong>. That gives us a useful observation, but one pair with different generated response lengths is too little evidence to choose the setting for the company.</p>
+<p>There was still a timing question hidden in that comparison. Had the returning agent actually shared a scheduler batch with the cold request’s input processing? We added a request-level trace and ran a separate five-request probe. The trace recorded 339 scheduling batches, but our analysis did not establish a batch containing both the cold request’s prefill work and the resumed request. We can discuss how these overlapping requests behaved; we cannot attribute the delay to simultaneous prefill from this probe. Scheduler decisions also do not measure accelerator kernel overlap. This is where a more precise trigger matters more than simply adding requests. We found a delay in our own client: it was still auditing the returning request’s token count after releasing the trigger. We moved that audit before the timed window and released the resume when the trace first showed cold prefill being scheduled. The corrected five-request probe completed, and the trace now shows <strong>two batches containing both cold prefill and the resumed request</strong>. It also records four batches with the resume known to the scheduler while cold prefill was scheduled. That establishes the intended scheduler overlap for this probe; it still does not describe simultaneous accelerator kernel execution. This verification used the corrected cache-enabled runtime, so it is not an extra matched arm of the earlier cache-disabled comparison.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="retained-history" class="level2">
+<h2 class="anchored" data-anchor-id="retained-history">What if the compute is free but the memory is full?</h2>
+<p>Sharing compute leaves another question. When an engineer comes back to an old chat, is its processed history still there? If other requests have displaced it, the server has to process more of that conversation again. The chat is still available to the client; the extra work shows up as delay and compute on the server.</p>
+<p>We keep one agent’s follow-up fixed, let other private histories compete for the cache, then bring that agent back after their inference work has finished. That helps separate memory pressure from an active inference queue.</p>
+<iframe src="assets/shared_coding_agent/measured_results.html?view=pressure" title="Measured pressure comparison" style="width:100%;height:470px;border:0" loading="lazy">
+</iframe>
+<p>At the smaller cohort, the saved history remained reusable. At the larger one, reuse disappeared and the returning agent waited longer. We now have an observed cost of losing history, but not an exact boundary or a policy that is optimal for every tool-wait duration.</p>
+<p>Getting this far required fixing a runtime problem first: concurrent cached requests were interfering with each other’s state. We verified a small upstream backport before running the pressure study. The implementation and checks are recorded below.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Cache pools, runtime fix, and pressure measurements">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-7-contents" aria-controls="callout-7" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Cache pools, runtime fix, and pressure measurements
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-7" class="callout-7-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>Our worker allocated separate pools for full-attention state and linear-attention state. That gives us a more specific hypothesis: perhaps one pool loses reusable histories while the other still has room. We have measured their allocations; their eviction behavior is the next measurement.</p>
+<p>The runtime already showed us why both pools matter. With prefix caching enabled, its startup log allocated <strong>65 recurrent-state slots</strong> and <strong>47,786 attention blocks</strong>. When we restarted the same worker with prefix caching disabled to investigate a concurrency failure, it allocated <strong>9 recurrent-state slots</strong> and <strong>56,007 attention blocks</strong>. Those are startup allocations, not measurements of occupied histories or eviction. They do show that turning caching off changes the memory layout as well as reuse.</p>
+<iframe src="assets/shared_coding_agent/hybrid_memory.html" title="Recorded hybrid pool allocations and an illustrative retention model" style="width:100%;height:610px;border:0" loading="lazy">
+</iframe>
+<p>We will save one agent’s real follow-up and replay it after progressively more conversations have competed for memory. The competing requests finish before we send that follow-up, so an active queue is less likely to obscure the cost of lost state. There is no need to spend two minutes waiting at each point: we resume two seconds after the seed work drains and record the actual age of the history.</p>
+<p>We attempted an eight-history pressure check. The sentinel agent’s initial call and baseline follow-up worked, but six of the seven competing seed requests ended without an action. We stopped before sending the sentinel’s pressured follow-up, so we have <strong>no eviction result yet</strong>. That failure led us to the smaller concurrency checks below.</p>
+<p>Why were requests failing before memory pressure could teach us anything? A small concurrency check reproduced the incomplete answers, and disabling prefix caching removed the failures in that check. An <a href="https://github.com/vllm-project/tpu-inference/pull/3966">upstream candidate fix</a> pointed to a missing initialization hook: the single-host engine could use the wrong manager for the model’s recurrent-state pool. Our installed worker was missing that hook too.</p>
+<p>We applied a reversible backport and checked the basics before returning to pressure. Seven tool-call requests passed at concurrency one, two and four. Repeating a private cache key showed reuse; changing the key did not reuse that prefix. Those small checks let us continue the investigation, without treating them as a production reliability guarantee.</p>
+<p>The corrected worker gave us a chance to try again. We ran small cohorts of <strong>one, four and eight histories</strong>, using a new private cache key for every agent and carrying each generated tool call into its own continuation. All <strong>29 requests completed</strong>. The sentinel’s repeated follow-up reused input in each cohort: isolated counter intervals recorded 24,640 hit tokens after the competing work, compared with 24,560 on its first follow-up. The same saved follow-up was used within each cohort; cross-cohort generations can differ.</p>
+<p>At four histories, the post-pressure response became visible in <strong>0.53 seconds</strong>; at eight, <strong>0.51 seconds</strong>. The marker from the actual tool result was preserved. We have not forced eviction at these tested sizes, so these measurements give us a retention lower bound, not a sweet spot or the cost of rebuilding an evicted history. The aggregate counters also do not identify which state pool would reach its limit first. We should not invent that boundary from the allocated HBM reading.</p>
+<p>Could we push far enough to lose the sentinel’s saved work? We kept its follow-up fixed within a larger probe and introduced 31 competing private histories, for 32 histories in total. This was a cache-pressure diagnostic: the competing requests completed their seed calls, rather than continuing through full coding sessions. All <strong>34 requests completed</strong>.</p>
+<p>Before pressure, the sentinel reused <strong>24,560 tokens</strong> and became visible in <strong>0.66 seconds</strong>. Afterwards, its isolated reuse-counter delta was <strong>zero</strong>, and visible progress took <strong>1.70 seconds</strong>; the response finished in <strong>1.83 seconds</strong>, with the tool-result marker intact. Losing reuse added about <strong>1.04 seconds</strong> to visible progress in this one comparison. This gives us an observed recovery cost to work with. It does not identify the evicted pool or locate an exact retention threshold between eight and 32 histories.</p>
+<p>The result we want is a curve: histories kept versus reuse, extra input work and the delay on returning to a chat. Alongside it we show how much other work fitted on the same allocation. That should help us find a useful range for sharing memory while keeping returning engineers responsive.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="shared-load" class="level2">
+<h2 class="anchored" data-anchor-id="shared-load">How many active sessions fit on this slice?</h2>
+<p>One hundred engineers is our company size. To size the service, we also need to know how often they start work and how long their agents stay active.</p>
+<p>Our initial scenario assumes 40 active engineers starting two sessions per hour each: one new session every 45 seconds. The complete replay we measured lasted 310.4 seconds. If that duration held under sustained arrivals, we would expect about <strong>seven sessions in progress on average</strong>: 310.4 ÷ 45. Those sessions alternate between model work and tools, so seven sessions does not mean seven simultaneous model requests.</p>
+<p>That makes a pair of sessions a useful integration check, but too small for the capacity question. We started with four complete overlapping sessions, then increased to eight. We track the actual number of active sessions, requests ready, requests running and requests queued throughout each run.</p>
+<p>For repeatable serving load we use complete <a href="https://huggingface.co/datasets/nvidia/Open-SWE-Traces/blob/main/README.md">Open-SWE-Traces</a> histories. Here is the 19-turn run we already captured, with its measured model times and assigned tool gaps.</p>
+<iframe src="assets/shared_coding_agent/trace_walkthrough.html" title="All 19 turns in a complete fixed-work hardware replay" style="width:100%;height:790px;border:0" loading="lazy">
+</iframe>
+<p>The request histories are fixed during replay; live OpenCode tasks let the model’s own tool choices determine what happens next. We use the former to repeat load and the latter to check the actual agent loop. The replay’s tool waits are explicit assumptions, and cloned histories give us repeated workload shapes rather than new independent repository tasks.</p>
+<p>Before comparing speed, we needed a service that could finish the workload. With caching enabled, three of the first four sessions stopped early. Turning caching off let all four histories reach the end: <strong>76 of 76 turns completed</strong>. We kept that configuration for the first scheduling comparisons while investigating the cache problem separately.</p>
+<p>Could smaller batches give returning agents a quicker turn? The first comparison looked promising, but the repeat changed the picture: a better median came with a worse tail. Let’s look at the distribution rather than pick our favorite number.</p>
+<iframe src="assets/shared_coding_agent/measured_results.html?view=load" title="Measured load comparison" style="width:100%;height:540px;border:0" loading="lazy">
+</iframe>
+<p>Use the selector to compare the four-session runs with the eight-session wave. Every offered turn completed in these waves. The important change is how often a returning engineer waits beyond our budget.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Measured runs behind this comparison">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-8-contents" aria-controls="callout-8" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Measured runs behind this comparison
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-8" class="callout-8-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>We tried the first four-session wave. One session completed all 19 turns; the other three stopped after 1, 3 and 3 requests. Two stopped when the model produced reasoning without a visible action. A third stream failed while parsing a tool call; our client then obscured the original error with a misleading token-count message, which we have fixed for future runs. Across the wave, <strong>23 requests completed and 3 failed</strong>; the other 50 planned turns were not dispatched after their dependent session stopped. These failures prevented a capacity conclusion from that wave.</p>
+<p>We narrowed this down with a small concurrency check. With a short text prompt and prefix caching enabled, the single request returned the expected marker. At concurrency two, one request stopped after two generated tokens with no visible answer. At concurrency four, two did the same. A long tool prompt showed similar incomplete responses. These are tiny diagnostics, but they are enough to make correctness our next problem.</p>
+<p>An <a href="https://github.com/vllm-project/tpu-inference/issues/3735">upstream TPU inference issue</a> describes similar corruption with this model under concurrency and reports a clean cache-disabled control on a different v6e setup. So we restarted our worker with prefix caching disabled and repeated the short-text and 8 Ki tool-call checks. At concurrency 1, 2 and 4, <strong>all 14 requests returned the expected answer or tool call</strong>. With caching enabled, the matching salted checks returned the expected result for 4 of 7 short-text requests and 3 of 7 tool requests. This is a small, separately run comparison, but it gives us a useful next step: repeat the four-session workload with caching disabled and measure what recomputing the history costs.</p>
+<p>The repeated four-session wave completed <strong>76 of 76 requests</strong>, with all four 19-turn histories reaching the end. The median time from a turn becoming ready to visible output was <strong>2.55 seconds</strong>; 22 of the 76 requests became visible within two seconds. One response had a visible chunk gap longer than one second. These include initial and cold turns, and the sessions use recorded histories, so they do not establish our warm-resume p95 or live coding success. The cache-enabled wave stopped early, so the two waves do not give us an equal-work latency comparison. We do have a concrete tradeoff to investigate: the cache-disabled configuration completed this workload, but its observed response times leave room for improvement.</p>
+<p>Could we make room for returning agents sooner? We tried a smaller scheduling batch, keeping the model and cache-disabled setup the same. The same four recorded histories again completed <strong>76 of 76 turns</strong>. Median time to visible output fell from <strong>2.55 to 2.11 seconds</strong>, and 34 turns became visible within two seconds, compared with 22 before. The sample p95 fell from 7.17 to 4.82 seconds. These are sequential, small replay runs with variable generated responses, so they suggest a configuration worth investigating rather than prove a production improvement. Both include cold turns and cannot establish the warm-resume target.</p>
+<p>We repeated the four-session wave after restoring the worker. Again, all <strong>76 turns completed</strong>. This time 48 became visible within two seconds, with a median of <strong>1.58 seconds</strong> and no visible streaming gaps over one second. But the sample p95 was <strong>6.79 seconds</strong>, higher than the earlier 4.82 seconds. The typical turn improved while the tail varied; that is a reason to inspect the slow turns and their generated output before choosing a setting. These are recorded-history replays with assigned tool waits, not a production latency guarantee.</p>
+<p>We also tried the new setting on a small live repository task: OpenCode made six model requests, produced a patch, and the preserved tests passed. That checks the loop, not coding quality across a company’s repositories.</p>
+<p>We also ran the small live chunking task with caching disabled. OpenCode completed it in five model requests; the unchanged tests passed and the patch was verified after <strong>16.29 seconds</strong>. This checks that the client and tool loop work in that configuration on this task, while the larger quality and reliability questions remain open.</p>
+</div>
+</div>
+</div>
+<p>Increasing to eight overlapping sessions made the wait less comfortable, even though every turn still completed. Some of those sessions were waiting for tools; session count and active inference are different things. Filling more of the slice is useful only while the engineers returning to it still get a responsive service.</p>
+<p>Our first CPU forecast underestimated that slowdown. That gives us the next engineering task: model the interference well enough to test a hardware recommendation before asking the company to allocate more capacity.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Eight-session results and the first forecast">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-9-contents" aria-controls="callout-9" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Eight-session results and the first forecast
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-9" class="callout-9-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>What happens if we share the same slice among twice as many sessions? We kept the cache-disabled setting and launched eight complete histories, with the same assigned tool waits. All <strong>152 turns completed</strong>, but the experience became less comfortable: only <strong>38 turns</strong> became visible within two seconds. The median was <strong>2.82 seconds</strong>, and four responses had a visible gap longer than one second. The sample p95 was <strong>7.55 seconds</strong>. These include cold turns, so they do not directly test our warm-resume target. They do show why completing every request is only part of the goal.</p>
+<p>We had also saved a simple prediction before starting that wave. It expected a median of 2.08 seconds and a sample p95 of 2.43 seconds, using response times grouped by the overlap seen in the four-session run. The observed tail was much slower. That approximation is too optimistic for this load; using it to recommend hardware for 100 engineers would hide the waits we are trying to reduce. We need to model how shared input processing and generation interfere, then check a new prediction against another measured wave.</p>
+<p>Eight sessions here means eight overlapping recorded histories, including time spent waiting for tools. It does not mean eight inference requests stay active throughout the run. We can use this wave to investigate the slow turns; a sustained capacity claim still needs a maintained window with departures replaced.</p>
+</div>
+</div>
+</div>
+</section>
+<section id="choose-a-change" class="level2">
+<h2 class="anchored" data-anchor-id="choose-a-change">Which change helps the engineer?</h2>
+<p>If cold input processing disrupts streaming, we can give the scheduler less input work per batch. If an engine sequence limit leaves ready work queued while memory and compute have room, we can test a larger sequence limit. If a hybrid pool loses state first, we inspect how that setting changes the pool allocation before expecting faster returns.</p>
+<p>We choose one change and rerun the same offered workload. The question is whether more sessions meet the experience targets per allocated chip-hour. More tokens per second alone will not answer it.</p>
+<p>The model stays at medium reasoning with BF16 weights and state. We also record reasoning tokens and the time before visible output: if the baseline’s reasoning already uses most of our two-second target, we need to expose that constraint to the company.</p>
+</section>
+<section id="check-the-fleet" class="level2">
+<h2 class="anchored" data-anchor-id="check-the-fleet">What would we recommend to the company?</h2>
+<p>The company needs a recommendation it can use: which workload this hardware can support, when engineers start waiting longer, and where additional compute would help. Our measurements already show why neither completed requests nor a good median is enough. The remaining deployment questions concern sustained demand, warm-cache load and independent-worker resilience.</p>
+<p>The <a href="#system-scorecard">closing scorecard</a> brings the final measurements together. We use the individual figures above to understand the tradeoffs before making that recommendation.</p>
+<p>A simulator should earn our trust the same way as a serving change: make a prediction, measure a separate workload, and compare the two. Our first attempt missed; separating internal reasoning from visible output helped the corrected model pass a fresh check. That is a useful step toward planning, while multi-worker recommendations still need evidence across workloads and routing policies.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Simulator checks and their limits">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-10-contents" aria-controls="callout-10" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Simulator checks and their limits
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-10" class="callout-10-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The additional four-session run with the original 8,192-token budget also completed <strong>76 of 76 turns</strong>. Its median wait to visible output was <strong>1.99 seconds</strong>, with a sample p95 of <strong>4.53 seconds</strong> and one response containing a visible gap over one second. Together with the repeated smaller-budget runs, this reminds us to look at the whole workload and slow cases rather than picking a configuration from its best median.</p>
+<p>We tried a more explicit model next: split input into scheduler-sized chunks, generate output a token at a time, and let other sessions run while a tool waits. After fitting its effective rates on the earlier wave, we saved a prediction before another four-session run. All 76 hardware turns completed, but the predicted median wait was about <strong>29%</strong> away from the observation. Our predeclared tolerance was 25% for each checked quantity, so this model did not pass. Matching the tail and total duration more closely does not repair that miss. We have a useful accounting tool to improve, rather than a basis for choosing the company’s fleet size.</p>
+<p>The corrected model then passed its prospective four-session check. That check is workload-specific; it does not validate a multi-worker fleet model.</p>
+</div>
+</div>
+</div>
+<p>Before choosing a fleet size, we check whether our CPU model can predict a measured load point it was not fitted on. Then we can explore one, two and three workers, comparing round-robin routing with session affinity. Affinity may save repeated input work, but it can also concentrate queues. We measure that tradeoff in the model instead of assuming a fixed cache-hit improvement from the replica count.</p>
+<p>Our allocation accounting includes startup, idle periods, failed runs and restarts. A monthly comparison with an API provider needs a declared operating schedule and equivalent workload; we have not measured that comparison here.</p>
+<p>A second replica on the same slice still shares its hardware failure domain. Precision changes, a 64 Ki context and a different tensor-parallel layout need separate model/runtime checks and compute; they remain follow-up decisions after we know what limits this baseline.</p>
+</section>
+<section id="methodology" class="level2">
+<h2 class="anchored" data-anchor-id="methodology">Methodology &amp; limits</h2>
+<p>The notes below preserve the measurement plan, sample counts and evidence limits. The narrative above describes what the completed runs taught us. The corrected collision probe and initial retention cohorts are complete; the fresh simulator check and larger cache-pressure probe are complete. Planned bounds and later changes are recorded with the run evidence.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Methodology &amp; limits: workloads, experiment plan and budget">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-11-contents" aria-controls="callout-11" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Methodology &amp; limits: workloads, experiment plan and budget
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-11" class="callout-11-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<section id="preflight" class="level3">
+<h3 class="anchored" data-anchor-id="preflight">Preflight</h3>
+<p><strong>Source and samples:</strong> one locally authored <code>chunk_bug</code> repository fixture from <code>experiments/task_fixtures.py</code>; three API contract requests—text, a valid tool call, and its actual tool-result resume. Three additional repeated-prefix/namespace probes check cache isolation. The live task is capped at <strong>10 model turns</strong>, so the total is <strong>at most 16 requests</strong>. We stop early on the first protocol failure. A’s completed 19-turn record is reused for transcript coverage; we do not rerun it just to fill this budget.</p>
+<p><strong>Load and configuration:</strong> one client, no competing inference; shared serving baseline above. The live task runs through OpenCode, reads and edits its own fixture, runs <code>python3 -m unittest -v</code>, and preserves the existing tests. Its wall-time cap is 180 seconds. The API probes use the remaining experiment time; the entire measurement block stops at three minutes.</p>
+<p><strong>What we save:</strong> exact incoming and outgoing messages; reasoning; IDs, tool names and complete JSON arguments; actual tool stdout/stderr and exit status; rendered and server prompt counts; finish reason; timing of first generated event, first visible content and next complete action. The namespace check needs isolated cache-counter intervals; a counter increase shared with unrelated traffic is not a pass.</p>
+<p><strong>Pass and stop:</strong> correct association and preserved reasoning; independent fixture tests pass without changing them; no truncation, missing action or token mismatch. Repeating a namespace must demonstrate reuse; a new namespace must not reuse the prior namespace’s private state. If the runtime cannot expose enough evidence for that distinction, cache-isolated comparisons remain blocked. We fix that locally before any load run.</p>
+<p><strong>How we inspect the result:</strong> an inspectable causal trace and a simple timeline from tool completion to visible output and complete next action. This protects <strong>KPI 1</strong> and establishes the timing boundaries for <strong>KPI 2</strong>. It is not a remeasurement of published model quality.</p>
+<p>API and namespace checks are preflight, excluded from the experiment table. Their requests and allocated time still count. Before any paid run, verify the exact installed hybrid-cache behavior, tokenizer contract and request accounting locally where possible.</p>
+</section>
+<section id="measurements-and-decisions" class="level3">
+<h3 class="anchored" data-anchor-id="measurements-and-decisions">Measurements and decisions</h3>
+<table class="caption-top table">
+<thead>
+<tr class="header">
+<th>Question</th>
+<th>Samples and load</th>
+<th style="text-align: right;">Maximum requests</th>
+<th>KPI and decision</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td><a href="#reuse-context">What does reuse save?</a></td>
+<td>Two generated histories at each of 8, 16 and 28 Ki input tokens; each resumed with reuse and without it</td>
+<td style="text-align: right;">18</td>
+<td>1, 2, 5: avoided input work versus visible/action delay</td>
+</tr>
+<tr class="even">
+<td><a href="#retained-history">What happens after eviction?</a></td>
+<td>Cohorts at N=1, 4, 8, then one adaptive boundary check; two turns per agent</td>
+<td style="text-align: right;">52</td>
+<td>1, 2, 5: which pool loses state, recovery delay, useful memory-sharing range</td>
+</tr>
+<tr class="odd">
+<td><a href="#use-tool-waits">Does cold input disrupt other agents?</a></td>
+<td>Three active streams, one cold 24 Ki request and one resumed agent; baseline and one candidate, up to two repeats</td>
+<td style="text-align: right;">20</td>
+<td>2, 3, 5: streaming gaps, cold-request completion and resumed action delay</td>
+</tr>
+<tr class="even">
+<td><a href="#shared-load">Where does shared service slow down?</a></td>
+<td>Four full 19-turn sessions (76 requests); a second block of eight (152 requests) allocated to higher overlap, a sustained window or candidate validation</td>
+<td style="text-align: right;">228</td>
+<td>2–5: load curve, queueing and completed compliant work; repeat exact schedules for a policy comparison</td>
+</tr>
+<tr class="odd">
+<td><a href="#check-the-fleet">Does the loop still work?</a></td>
+<td>One live task up to 10 turns, one cancel and one recovery request</td>
+<td style="text-align: right;">12</td>
+<td>1, 4: tool/test regression, cancellation and cleanup</td>
+</tr>
+</tbody>
+</table>
+<p><strong>Aggregate cap:</strong> 330 experiment requests + 16 preflight + 6 warmups = <strong>352 additional requests</strong>. Per-stage caps are ceilings. New startup probes, repeats or failed attempts consume these caps; there is no uncounted tuning allowance. The second load block is a shared resource: testing a higher load and validating a policy both require their own budget and cannot each claim the same 152 requests.</p>
+</section>
+<section id="reuse-and-latency-clocks" class="level3">
+<h3 class="anchored" data-anchor-id="reuse-and-latency-clocks">Reuse and latency clocks</h3>
+<p>We keep medium reasoning, the generation settings and the saved continuation input fixed. Context targets of 8,192, 16,384 and 28,672 are seed-input targets, not permission to exceed the 32,768-token total context. Audit each complete follow-up plus its output allowance before allocation.</p>
+<p>Prefer a request-level <code>cache_salt</code> that changes the cache key without changing model input, <strong>only after verifying it isolates both attention and recurrent state on the pinned TPU runtime</strong>. The warm resume uses the seed’s namespace; its paired miss uses a fresh namespace. Counter evidence must establish the achieved reuse in both arms. A salt sentence in the system prompt changes tokens and can change reasoning; it is not an identical-input cache control. The <a href="https://docs.vllm.ai/en/latest/design/prefix_caching/">vLLM cache design</a> documents request-level salts and LRU block eviction for the upstream cache manager; we must verify the TPU hybrid path separately. If isolation is unsupported, revise the control offline or use one bounded cache-off block within the startup reserve.</p>
+<p>Separate first generated event, first visible content and complete action. Record generated reasoning length and finish reason on each pair. Client timestamps alone do not separate queueing from prefill. Plot those two pieces separately only when worker instrumentation provides both; otherwise label the interval combined. A latency range in a few runs is a diagnostic, not a certified p95.</p>
+</section>
+<section id="eviction-and-recovery" class="level3">
+<h3 class="anchored" data-anchor-id="eviction-and-recovery">Eviction and recovery</h3>
+<p>Every agent has a unique controlled 24 Ki file-reading history, its own actual generated tool call/reasoning, and a real marker-bearing file result. Hold the sentinel’s saved follow-up identical across comparisons; other agent histories are distinct. Comparable initial cache conditioning is required across cohorts, including stale prior cohorts. A namespace prevents reuse but does not free its old allocations.</p>
+<p>Begin with one cohort each at N=1, 4 and 8: <strong>26 requests</strong>. If reuse survives N=8, N=12 adds 24 requests, followed by a two-request N=1 control. If reuse falls by N=8, repeat the N=4 and N=8 cohorts (24 requests) plus the two-request control. Maximum <strong>52 requests</strong>. This brackets a tested range; failure to reach eviction remains an honest lower bound.</p>
+<p>Resume the sentinel <strong>two seconds after all competing seed requests drain</strong>. Drain time, actual history age and pool occupancy are saved. Other agents resume afterwards and all their work stays in the accounting. This is a capacity-driven retention probe, not a time-based expiry measurement. Natural tool timing is preserved separately in the shared-session load.</p>
+<p>Record attention-block and recurrent-checkpoint occupancy, evictions, reusable input, extra prefill work and the sentinel’s generated/visible/action clocks. A flat total HBM reading cannot establish which pool evicted state. If attribution is unavailable, report aggregate reuse and recovery only, and leave the pool-specific hypothesis unresolved.</p>
+</section>
+<section id="collision-and-one-targeted-setting" class="level3">
+<h3 class="anchored" data-anchor-id="collision-and-one-targeted-setting">Collision and one targeted setting</h3>
+<p>Baseline: three fixed complete streaming prompts, one cold 24 Ki request, and one saved causal tool-result resume: <strong>five requests</strong>. Arm the cold request only after all three streams have started and are still active. Dispatch the resumed agent when cold prefill is observed active, or at a declared fixed offset from cold dispatch if that telemetry is unavailable; the latter is attempted overlap and must be reported that way. Record actual overlap; an early completion is not discarded. Use the same release rule, prompt inputs and output allowance for the candidate. Keep all medium-reasoning output and record truncations.</p>
+<p>Compare baseline with one smaller <code>max_num_batched_tokens</code> (8,192 to 4,096), provided the pinned runtime supports the intended scheduling. Two configurations × five requests × at most two repeats = <strong>20 requests</strong>. Plot visible stream gaps before/during/after the cold request and its own completion delay. Stop if no useful overlap occurred; fix orchestration offline rather than filling the allocation with retries.</p>
+<p>A larger <code>max_num_seqs</code> is an alternative candidate only if pool/queue evidence supports it. Inspect its actual state allocation and compilation cost; increasing it does not itself establish more throughput. Choose one candidate before allocating the second session block. No automatic precision, reasoning or context sweep.</p>
+</section>
+<section id="session-load-and-simulator-validation" class="level3">
+<h3 class="anchored" data-anchor-id="session-load-and-simulator-validation">Session load and simulator validation</h3>
+<p>Use complete A/B profiles with 19 turns each. The four-session block contains two independent copies of each; the eight-session block contains four. Each copy gets a stable namespace across its turns, isolated from other copies. This represents unshared histories; any common-prefix-sharing study requires a separate declared cache policy. Audit tokens after all input construction. Repetition reduces content diversity and does not create independent task-quality observations.</p>
+<p>For an overlap probe, launch the complete cohort at its declared starting time, retain the source’s assigned 1/10/30-second gap cycle, and show ramp-up and drain separately from the overlap window. Set the local client request limit to 16 for these runs; keep baseline engine sequences at eight and measure both client dispatch delay and server queueing. Session count includes agents in tools; inference concurrency counts active requests.</p>
+<p>For a sustained alternative in the second block, maintain four active sessions by replacing each completion from a queue of eight complete histories. Report how long the four-session plateau actually lasted, and reserve enough time to finish the drain. A single finite eight-session wave is not steady state. Do not label any point capacity until the target active load is present long enough for meaningful context growth and returns; show sample counts, temporal windows and uncertainty.</p>
+<p>For a candidate comparison use the first block’s four-session schedule twice in the second block, with comparable initial conditions and explicit arm order. This uses 152 requests and forgoes a new eight-session point. If an additional load point or sustained window is more informative, spend that block there and leave policy adoption open. Points at 12/16 active sessions and additional repositories are subsequent decisions, not funded defaults.</p>
+<p>Freeze simulator parameters after diagnostics and predict a reserved window/load point before reading its result. Compare completions, queueing, return latency and replay work. A change in content alone does not validate congestion behavior. Until batching, reuse and eviction are modeled and this check passes, fleet outputs remain uncalibrated.</p>
+</section>
+<section id="exact-public-sources" class="level3">
+<h3 class="anchored" data-anchor-id="exact-public-sources">Exact public sources</h3>
+<p><strong>Dataset:</strong> <code>nvidia/Open-SWE-Traces</code>; configuration <code>v1.2</code>; split <code>opencode</code>.</p>
+<p><strong>Shard:</strong> <code>data/opencode/qwen38_27b/swe-rebench-v2/train-00000-of-00008.parquet</code>.</p>
+<p><strong>Trajectory IDs:</strong> A <code>5abb6334-ea22-4df1-94fa-6701ca830e12</code>; B <code>0ce6ffd4-ddf4-4591-ac67-49691543db95</code>; C <code>30e0d1e8-85ef-49f3-bc40-9f90c546a040</code>; D <code>42194551-26c1-4053-b052-ace692f2af98</code>.</p>
+<p><strong>Selected profiles:</strong> A is <code>josdejong/mathjs</code>, task <code>josdejong__mathjs-330</code>, with 19 turns and 7,534–15,208 input tokens; B is <code>nats-io/nsc</code>, task <code>nats-io__nsc-610</code>, with 19 turns and 7,793–15,948 input tokens. These two complete histories have passed the canonical context audit. A has 18 length-eligible resumes; B has 17, with one 2,350-new-token resume reported separately.</p>
+<p><strong>Held-out profiles:</strong> C is <code>PennyLaneAI/pennylane</code>, task <code>pennylaneai__pennylane-2947</code>, with 23 turns; D is <code>PyFilesystem/pyfilesystem2</code>, task <code>pyfilesystem__pyfilesystem2-470</code>, with 16 turns. Their tool associations are checked, but their complete canonical context audits remain prerequisites. They are not used for tuning. If either fails the audit, we revise the frozen selection offline before allocating hardware; we do not trim or replace it during a run.</p>
+<p>For content replay, we assign waits of <strong>1, 10 and 30 seconds</strong>, repeating after successive responses. A and B each have <strong>246 seconds</strong> of assigned waits across 18 resumes. Those waits are sensitivity assumptions, not recovered dataset timing. We save the complete request schedule and use it for both configurations.</p>
+<p>Each assistant turn produces one request. Source and replay turn counts must agree. The final message must complete the source history, and every tool result must have an unambiguous call ID. Teacher success labels and reference patches are never evidence of our task success; reference patches are not sent to the model.</p>
+<p>We render the <strong>entire</strong> request, including preserved reasoning, tools and message framing. On this worker, input plus the 2,048-token output allowance must fit 32,768 tokens: an input over <strong>30,720 tokens is ineligible</strong> for this configured study. There is no silent context trimming or automatic compaction. A tokenizer/server count mismatch stops the session.</p>
+<p>We are not importing Weka timing or subagent fan-out into these sessions. A separate timing corpus would add another workload and needs its own declared experiment. Our current scope is sessions, parallel tools and independent developers sharing one worker; it does not establish a subagent spawn/join workload.</p>
+<p>C/D remain optional content-diversity checks requiring their audits and a request-for-request substitution recorded before allocation. They no longer stand in for a congestion validation point. Public replay never executes recorded commands. Live repository tasks execute the model’s own tools in an isolated fixture and run independent tests.</p>
+</section>
+<section id="budget-and-execution-readiness" class="level3">
+<h3 class="anchored" data-anchor-id="budget-and-execution-readiness">Budget and execution readiness</h3>
+<p><strong>Historical planning allowance, not the final elapsed time:</strong> the additional allocation ceiling was <strong>100 minutes</strong>. At the replacement VM’s <a href="https://cloud.google.com/tpu/pricing">published Netherlands on-demand rate</a> of $11.88 per four-chip hour, that is <strong>$19.80</strong> of TPU time. These are bounds, not an ETA or an invoice. We reserved $35 of the original $60 envelope for the earlier estimated usage and the replacement VM’s first period, leaving a conservative $25 planning limit for the restarted allocation. We still need the account’s actual charges.</p>
+<p>Reserve at most 30 minutes for all startup/restarts/compilation, 3 for preflight, 5 for reuse, 10 for pressure, 6 for collisions, 26 for shared sessions, 6 for live/cancel checks and 2 for teardown: <strong>88 minutes</strong>. The remaining 12 minutes are uncertainty allowance within the same 100-minute ceiling, not extra requests. Forecast each full block using measured generation and drain times. If it cannot finish within remaining time or credit, skip it and narrow the conclusion. No promise that the full plan fits; output length and compilation decide that.</p>
+<p>The two-second drain offset replaces the old 120-second pressure timer. The old four 20-second idle controls are archived, not scheduled again. Cancellation checks request cleanup and released engine state, followed by recovery; a disconnected client alone is insufficient.</p>
+</section>
+<section id="metric-definitions-and-evidence-limits" class="level3">
+<h3 class="anchored" data-anchor-id="metric-definitions-and-evidence-limits">Metric definitions and evidence limits</h3>
+<p>We start the resume clock when the tool result is ready, before client dispatch or server queueing. <strong>TTFT</strong> is dispatch to the first generated event, including reasoning. <strong>Visible progress</strong> excludes reasoning that the client does not display. <strong>Next action</strong> is a complete valid tool call or complete final response; syntactic completion alone does not establish useful coding work. <strong>E2E</strong> ends when the response stream finishes. We save all four boundaries rather than substituting one for another.</p>
+<p>A streaming stall is a gap over one second <strong>within a visible response</strong>, not the intended wait between tool turns. We report the stall fraction and its numerator/denominator. The first baseline is the reference; an acceptable company-wide stall rate and next-action budget are still open inputs, so this demo cannot silently certify them.</p>
+<p>For the intermediate cost measure, a session earns <strong>latency-compliant completion</strong> credit only if all its planned turns finish with valid, untruncated actions and every length-eligible interactive resume produces visible progress within two seconds, whether cached or cold. This is a deliberately strict session measure, separate from the population p95. We also show per-turn goodput and all slow cases. Excluding cache misses from the warm-only chart must not make them disappear from this denominator. If no session earns credit, cost per compliant session is unavailable, not zero.</p>
+<p>We count four chip-hours for each allocated slice-hour, including setup, failures and idle time, then divide by fully completed compliant sessions. Stage costs and the whole investigation cost are both shown; shared warmup/compilation is never silently omitted. Output tokens/s uses actual generated usage and an explicitly stated wall-time interval. Worker occupancy, sampled accelerator activity, logical cache reuse and allocated time are different quantities.</p>
+<p>A result under one physical slice cannot establish independent-worker failover. Hundreds of correlated turns do not establish 99% production reliability. Record successful actions, failures, truncations, cancelled work, offered work that never dispatched and fully completed sessions. Quality remains the original model behavior plus live serving-regression checks; it is not inferred from teacher labels.</p>
+</section>
+<section id="deployment-decisions-that-need-no-new-inference" class="level3">
+<h3 class="anchored" data-anchor-id="deployment-decisions-that-need-no-new-inference">Deployment decisions that need no new inference</h3>
+<p>Inspect the pinned runtime/configuration for higher engine sequence limits, 64 Ki context support, TP=2 and precision support before any proposed run. A GPU feature documented upstream does not establish TPU hybrid support. BF16 TP=4 and 32 Ki remain this baseline; 64 Ki allocation/compaction requires its own decision and budget. We do not assume two TP=2 replicas fit or provide independent failure resilience.</p>
+<p>Startup accounting joins VM boot, worker start, checkpoint load, compilation, ready endpoint and first generated event only where timestamps exist. Distinguish a full cold boot, process restart, durable checkpoint and temporary storage download. A missing timestamp stays unknown.</p>
+<p>For the CPU economics view compare operating hours and all allocated workers, including idle/failure headroom, against uncached input, cached input, output and actual successful-task volume for a named API and reasoning tier. Fetch current on-demand/commitment/API rates when populating the table; do not apply an invented 35% utilization factor or mix a commitment price with pay-only-while-running assumptions. CPU projections require validated profiles first. Round-robin and affinity routing must model both cache loss and queue concentration; a 50–67% loss is not a consequence of replica count alone.</p>
+</section>
+<section id="local-implementation-status" class="level3">
+<h3 class="anchored" data-anchor-id="local-implementation-status">Local implementation status</h3>
+<p>All source stays under <code>open-weights-llm</code>. <code>replay/causal.py</code> implements the injected-provider loop that carries its own output and executor results forward; <code>experiments/live.py</code> runs the small real OpenCode fixtures. <code>experiments/company.py</code> is the complete fixed-work client, and <code>simulator/run.py</code> is the uncalibrated CPU queue model. The machine-readable protocol for this article is <code>configs/experiment-plan.json</code>.</p>
+<p>The interactive trace panel is generated from the complete saved replay, not typed by hand. From the project root, run <code>python blog/scripts/build_trace_walkthrough_data.py</code>; it extracts the displayed per-turn clocks, token counts and output excerpts into the compact JSON resource used by both the trace and KPI widgets.</p>
+<p>Our local checks include a 19-turn causal continuation, reversed parallel-tool completion, another developer served during a tool wait, actual file/test-process results, and failure/truncation accounting. They use a scripted provider and have a saved 31-test pass record. They do not measure the TPU.</p>
+<div class="sourceCode" id="cb8"><pre class="sourceCode bash code-with-copy"><code class="sourceCode bash"><span id="cb8-1"><a href="#cb8-1" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-m</span> unittest discover <span class="at">-s</span> tests <span class="at">-v</span></span>
+<span id="cb8-2"><a href="#cb8-2" aria-hidden="true" tabindex="-1"></a><span class="ex">.venv/bin/python</span> <span class="at">-m</span> simulator.run <span class="dt">\</span></span>
+<span id="cb8-3"><a href="#cb8-3" aria-hidden="true" tabindex="-1"></a>  <span class="at">--output</span> work/dry-runs/assumed-serial-queue.json <span class="dt">\</span></span>
+<span id="cb8-4"><a href="#cb8-4" aria-hidden="true" tabindex="-1"></a>  <span class="at">--replicas</span> 1 <span class="at">--assumed-service-s</span> 1</span></code><button title="Copy to Clipboard" class="code-copy-button"><i class="bi"></i></button></pre></div>
+<p>The second command intentionally uses an assumed one-second serial service time. Its output is for checking event/accounting logic, not for quoting a fleet size. That CPU example does not contact the model; the measured hardware runs described above use separate evidence directories.</p>
+<p>The original readiness checklist recorded the following prerequisites; some have since been implemented and exercised in the runs above: audit the full C/D histories with the pinned canonical tokenizer; implement and test experiment-specific root/tool deadlines and cache namespace forwarding; prepare hybrid-pool attribution; and write the complete manifests and telemetry joins. Runtime support is then checked within bounded preflight. A failed prerequisite means that dependent experiment stays blocked, rather than becoming VM-side debugging with the clock left running.</p>
+<p>The original plan is specified in <code>configs/experiment-plan.json</code> and <code>docs/EXPERIMENT_TIMELINE.md</code>. Later run manifests record the workloads actually executed. Request-level collision triggering and bounded pressure cohorts have since been implemented; a validated multi-worker routing model remains outside the evidence reported here.</p>
+</section>
+<section id="earlier-evidence-and-corrections" class="level3">
+<h3 class="anchored" data-anchor-id="earlier-evidence-and-corrections">Earlier evidence and corrections</h3>
+<p>The first adapter capped histories at four turns and stopped at ambiguous parallel results. All 12 selected sources were shortened to three or four turns; one source had 219 assistant turns. The earlier 1×/2×/4× latency-throughput points therefore remain short-prefix diagnostics, not company-capacity or long-session cache-pressure evidence.</p>
+<p>We also found that the chat endpoint normalized legacy <code>reasoning_content</code> to <code>reasoning</code>, while the separate tokenizer path did not. The token audit undercounted preserved thinking. Canonical normalization fixes that discrepancy, and a runtime count check now rejects a mismatch. A 27-turn candidate then needed 31,047 input tokens plus 2,048 output tokens: 33,095, beyond the worker limit. We stopped it at 26 turns and marked it incomplete.</p>
+<p>The replacement A replay passed 19/19 turns and reached 15,208 input tokens. We retain the old records and correction files. They are not input to a new fleet claim.</p>
+<iframe src="assets/shared_coding_agent/kpi_load.html" title="Archived short-prefix diagnostics, excluded from fleet-capacity claims" style="width:100%;height:680px;border:0" loading="lazy">
+</iframe>
+</section>
+</div>
+</div>
+</div>
+</section>
+<section id="system-scorecard" class="level2">
+<h2 class="anchored" data-anchor-id="system-scorecard">What can we offer the company so far?</h2>
+<p>Let’s return to the original request: give 100 engineers a useful coding service within a modest hardware budget. We now have measured behavior from a shared slice, rather than just a working endpoint. The scorecard below records what we can support with that evidence today. It brings the measured outcomes and their deployment implications together.</p>
+<p>For a concrete reference, we use the completed four-session, cache-disabled run with the original 8,192-token batch budget. This keeps the latency, streaming and completion figures tied to one workload. Its four recorded histories contain 76 model turns with assigned tool waits. The eight-session result is a separate load point; neither wave represents 100 engineers continuously requesting inference.</p>
+<table class="caption-top table">
+<colgroup>
+<col style="width: 33%">
+<col style="width: 33%">
+<col style="width: 33%">
+</colgroup>
+<thead>
+<tr class="header">
+<th>Objective</th>
+<th>Measured result</th>
+<th>What we can conclude</th>
+</tr>
+</thead>
+<tbody>
+<tr class="odd">
+<td>Preserve the selected model’s coding behavior</td>
+<td>Medium reasoning, BF16 and full eligible histories retained. Small live tasks passed preserved tests through the actual tool loop.</td>
+<td>Serving integration checks passed on these fixtures. Published model quality remains our reference; this is not a representative task-success or developer-acceptance rate.</td>
+</tr>
+<tr class="even">
+<td>Resume promptly and deliver a complete next action</td>
+<td>Reference wave: <strong>35/70</strong> eligible resumes visible within two seconds; eligible visible p95 <strong>4.56 s</strong>, including client token auditing.</td>
+<td>After excluding initial turns and resumes with more than 2 Ki new input, <strong>35 of 70 length-eligible resumes</strong> became visible within two seconds; their sample p95 was <strong>4.56 s</strong>. Caching was disabled, so this measures cold eligible resumes. It does not establish the warm-cache target.</td>
+</tr>
+<tr class="odd">
+<td>Keep streaming smooth</td>
+<td><strong>1 of 76 responses (1.3%)</strong> had a visible chunk gap longer than one second in the reference wave.</td>
+<td>This is the observed stall fraction for this workload. An acceptable company stall rate has not yet been agreed.</td>
+</tr>
+<tr class="even">
+<td>Complete offered work at peak demand</td>
+<td>Reference wave: <strong>76/76 turns</strong>, four complete sessions. Separate eight-session wave: <strong>152/152 turns</strong>, eight complete sessions.</td>
+<td>Both finite waves completed. They do not establish the proposed 99% production reliability target, a sustained busy-hour capacity, or survival of a worker failure.</td>
+</tr>
+<tr class="odd">
+<td>Use the least compute for the required experience</td>
+<td>Reference wave spanned <strong>315.2 s</strong> from first dispatch to last response: about <strong>0.350 chip-hours</strong>, or <strong>0.088 chip-hours per completed replay session</strong>. At the stated $11.88 slice-hour rate, that interval corresponds to about <strong>$0.26 per completed replay session</strong>.</td>
+<td>This interval excludes startup and surrounding idle time, so it is a workload-level reference, not the total service cost. None of the four sessions met the strict rule that every eligible resume must stay within two seconds, so cost per compliant session is unavailable. Full investigation allocation is reported below. It is not cost per successful coding task.</td>
+</tr>
+</tbody>
+</table>
+<p>Our recommendation is a controlled pilot. The service can complete the tested workload, but the tail of the resume distribution needs attention before we promise the same experience to the whole company. The next serving decision should be driven by those slow resumes, with the model’s reasoning and history preserved.</p>
+<div class="callout callout-style-default callout-note callout-titled" title="Recommendation evidence and scope">
+<div class="callout-header d-flex align-content-center" data-bs-toggle="collapse" data-bs-target=".callout-12-contents" aria-controls="callout-12" aria-expanded="false" aria-label="Toggle callout">
+<div class="callout-icon-container">
+<i class="callout-icon"></i>
+</div>
+<div class="callout-title-container flex-fill">
+Recommendation evidence and scope
+</div>
+<div class="callout-btn-toggle d-inline-block border-0 py-1 ps-1 pe-0 float-end"><i class="callout-toggle"></i></div>
+</div>
+<div id="callout-12" class="callout-12-contents callout-collapse collapse">
+<div class="callout-body-container callout-body">
+<p>The load increase matters to the recommendation. At eight overlapping sessions, all turns completed, but median visible progress rose to <strong>2.82 s</strong>, sample p95 to <strong>7.55 s</strong>, and <strong>4 of 152 responses (2.6%)</strong> had a visible stall. We should not offer the company a capacity number based only on requests finishing; the experience changes before the service starts failing.</p>
+<p>Our current recommendation is to treat this as a measured pilot configuration. We have a working tool loop and evidence for how sharing affects responsiveness. Before recommending a fleet for all 100 engineers, confirmed warm-cache load behavior and sustained peak demand remain open inputs. The final pressure probe did demonstrate loss of reuse and recovery, with about 1.04 seconds of additional visible wait in that single comparison. The corrected simulator passed its fresh four-session check: median, tail and duration errors were about 23.5%, 17.9% and 8.1%, within the predeclared 25% limit. That supports this workload-level check; further load and routing validation is needed for a multi-worker recommendation. For this pilot, the measured baseline is BF16, medium reasoning, TP=4 and a 32 Ki context limit. The shared-load results use caching disabled; the patched cache-enabled worker has passed the smaller concurrency and pressure probes, but has not repeated the shared-load qualification. That is the next configuration comparison before a company rollout.</p>
+<p>The offline eligibility check makes the service decision clearer. The four-session reference completed every turn, but only half of its 70 length-eligible resumes became visible within two seconds. The eight-session wave reached that budget on 36 of 140 eligible resumes. No session in these waves kept every eligible resume within the strict two-second session budget. We therefore cannot turn the low interval cost per completed session into a cost per session meeting that experience target.</p>
+</div>
+</div>
+</div>
+<p>Across the recorded allocations, the estimated investigation compute cost through <strong>2026-11-28 10:52:13 UTC</strong> is <strong>$67.46</strong>, including setup, idle time, failed runs and restarts. This combines the earlier Tokyo estimate with the replacement VM’s recorded allocation periods at published on-demand rates. GCP confirmed the VM stopped at that cutoff. This estimate excludes storage and other services and has not been reconciled against the account’s actual charges.</p>
+
+
+</section>
+
+</main> <!-- /main -->
+<script id="quarto-html-after-body" type="application/javascript">
+  window.document.addEventListener("DOMContentLoaded", function (event) {
+    // Ensure there is a toggle, if there isn't float one in the top right
+    if (window.document.querySelector('.quarto-color-scheme-toggle') === null) {
+      const a = window.document.createElement('a');
+      a.classList.add('top-right');
+      a.classList.add('quarto-color-scheme-toggle');
+      a.href = "";
+      a.onclick = function() { try { window.quartoToggleColorScheme(); } catch {} return false; };
+      const i = window.document.createElement("i");
+      i.classList.add('bi');
+      a.appendChild(i);
+      window.document.body.appendChild(a);
+    }
+    setColorSchemeToggle(hasAlternateSentinel())
+    const icon = "";
+    const anchorJS = new window.AnchorJS();
+    anchorJS.options = {
+      placement: 'right',
+      icon: icon
+    };
+    anchorJS.add('.anchored');
+    const isCodeAnnotation = (el) => {
+      for (const clz of el.classList) {
+        if (clz.startsWith('code-annotation-')) {                     
+          return true;
+        }
+      }
+      return false;
+    }
+    const onCopySuccess = function(e) {
+      // button target
+      const button = e.trigger;
+      // don't keep focus
+      button.blur();
+      // flash "checked"
+      button.classList.add('code-copy-button-checked');
+      var currentTitle = button.getAttribute("title");
+      button.setAttribute("title", "Copied!");
+      let tooltip;
+      if (window.bootstrap) {
+        button.setAttribute("data-bs-toggle", "tooltip");
+        button.setAttribute("data-bs-placement", "left");
+        button.setAttribute("data-bs-title", "Copied!");
+        tooltip = new bootstrap.Tooltip(button, 
+          { trigger: "manual", 
+            customClass: "code-copy-button-tooltip",
+            offset: [0, -8]});
+        tooltip.show();    
+      }
+      setTimeout(function() {
+        if (tooltip) {
+          tooltip.hide();
+          button.removeAttribute("data-bs-title");
+          button.removeAttribute("data-bs-toggle");
+          button.removeAttribute("data-bs-placement");
+        }
+        button.setAttribute("title", currentTitle);
+        button.classList.remove('code-copy-button-checked');
+      }, 1000);
+      // clear code selection
+      e.clearSelection();
+    }
+    const getTextToCopy = function(trigger) {
+        const codeEl = trigger.previousElementSibling.cloneNode(true);
+        for (const childEl of codeEl.children) {
+          if (isCodeAnnotation(childEl)) {
+            childEl.remove();
+          }
+        }
+        return codeEl.innerText;
+    }
+    const clipboard = new window.ClipboardJS('.code-copy-button:not([data-in-quarto-modal])', {
+      text: getTextToCopy
+    });
+    clipboard.on('success', onCopySuccess);
+    if (window.document.getElementById('quarto-embedded-source-code-modal')) {
+      const clipboardModal = new window.ClipboardJS('.code-copy-button[data-in-quarto-modal]', {
+        text: getTextToCopy,
+        container: window.document.getElementById('quarto-embedded-source-code-modal')
+      });
+      clipboardModal.on('success', onCopySuccess);
+    }
+      var localhostRegex = new RegExp(/^(?:http|https):\/\/localhost\:?[0-9]*\//);
+      var mailtoRegex = new RegExp(/^mailto:/);
+        var filterRegex = new RegExp("https:\/\/heyyanshuman\.com");
+      var isInternal = (href) => {
+          return filterRegex.test(href) || localhostRegex.test(href) || mailtoRegex.test(href);
+      }
+      // Inspect non-navigation links and adorn them if external
+     var links = window.document.querySelectorAll('a[href]:not(.nav-link):not(.navbar-brand):not(.toc-action):not(.sidebar-link):not(.sidebar-item-toggle):not(.pagination-link):not(.no-external):not([aria-hidden]):not(.dropdown-item):not(.quarto-navigation-tool):not(.about-link)');
+      for (var i=0; i<links.length; i++) {
+        const link = links[i];
+        if (!isInternal(link.href)) {
+          // undo the damage that might have been done by quarto-nav.js in the case of
+          // links that we want to consider external
+          if (link.dataset.originalHref !== undefined) {
+            link.href = link.dataset.originalHref;
+          }
+        }
+      }
+    function tippyHover(el, contentFn, onTriggerFn, onUntriggerFn) {
+      const config = {
+        allowHTML: true,
+        maxWidth: 500,
+        delay: 100,
+        arrow: false,
+        appendTo: function(el) {
+            return el.parentElement;
+        },
+        interactive: true,
+        interactiveBorder: 10,
+        theme: 'quarto',
+        placement: 'bottom-start',
+      };
+      if (contentFn) {
+        config.content = contentFn;
+      }
+      if (onTriggerFn) {
+        config.onTrigger = onTriggerFn;
+      }
+      if (onUntriggerFn) {
+        config.onUntrigger = onUntriggerFn;
+      }
+      window.tippy(el, config); 
+    }
+    const noterefs = window.document.querySelectorAll('a[role="doc-noteref"]');
+    for (var i=0; i<noterefs.length; i++) {
+      const ref = noterefs[i];
+      tippyHover(ref, function() {
+        // use id or data attribute instead here
+        let href = ref.getAttribute('data-footnote-href') || ref.getAttribute('href');
+        try { href = new URL(href).hash; } catch {}
+        const id = href.replace(/^#\/?/, "");
+        const note = window.document.getElementById(id);
+        if (note) {
+          return note.innerHTML;
+        } else {
+          return "";
+        }
+      });
+    }
+    const xrefs = window.document.querySelectorAll('a.quarto-xref');
+    const processXRef = (id, note) => {
+      // Strip column container classes
+      const stripColumnClz = (el) => {
+        el.classList.remove("page-full", "page-columns");
+        if (el.children) {
+          for (const child of el.children) {
+            stripColumnClz(child);
+          }
+        }
+      }
+      stripColumnClz(note)
+      if (id === null || id.startsWith('sec-')) {
+        // Special case sections, only their first couple elements
+        const container = document.createElement("div");
+        if (note.children && note.children.length > 2) {
+          container.appendChild(note.children[0].cloneNode(true));
+          for (let i = 1; i < note.children.length; i++) {
+            const child = note.children[i];
+            if (child.tagName === "P" && child.innerText === "") {
+              continue;
+            } else {
+              container.appendChild(child.cloneNode(true));
+              break;
+            }
+          }
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(container);
+          }
+          return container.innerHTML
+        } else {
+          if (window.Quarto?.typesetMath) {
+            window.Quarto.typesetMath(note);
+          }
+          return note.innerHTML;
+        }
+      } else {
+        // Remove any anchor links if they are present
+        const anchorLink = note.querySelector('a.anchorjs-link');
+        if (anchorLink) {
+          anchorLink.remove();
+        }
+        if (window.Quarto?.typesetMath) {
+          window.Quarto.typesetMath(note);
+        }
+        if (note.classList.contains("callout")) {
+          return note.outerHTML;
+        } else {
+          return note.innerHTML;
+        }
+      }
+    }
+    for (var i=0; i<xrefs.length; i++) {
+      const xref = xrefs[i];
+      tippyHover(xref, undefined, function(instance) {
+        instance.disable();
+        let url = xref.getAttribute('href');
+        let hash = undefined; 
+        if (url.startsWith('#')) {
+          hash = url;
+        } else {
+          try { hash = new URL(url).hash; } catch {}
+        }
+        if (hash) {
+          const id = hash.replace(/^#\/?/, "");
+          const note = window.document.getElementById(id);
+          if (note !== null) {
+            try {
+              const html = processXRef(id, note.cloneNode(true));
+              instance.setContent(html);
+            } finally {
+              instance.enable();
+              instance.show();
+            }
+          } else {
+            // See if we can fetch this
+            fetch(url.split('#')[0])
+            .then(res => res.text())
+            .then(html => {
+              const parser = new DOMParser();
+              const htmlDoc = parser.parseFromString(html, "text/html");
+              const note = htmlDoc.getElementById(id);
+              if (note !== null) {
+                const html = processXRef(id, note);
+                instance.setContent(html);
+              } 
+            }).finally(() => {
+              instance.enable();
+              instance.show();
+            });
+          }
+        } else {
+          // See if we can fetch a full url (with no hash to target)
+          // This is a special case and we should probably do some content thinning / targeting
+          fetch(url)
+          .then(res => res.text())
+          .then(html => {
+            const parser = new DOMParser();
+            const htmlDoc = parser.parseFromString(html, "text/html");
+            const note = htmlDoc.querySelector('main.content');
+            if (note !== null) {
+              // This should only happen for chapter cross references
+              // (since there is no id in the URL)
+              // remove the first header
+              if (note.children.length > 0 && note.children[0].tagName === "HEADER") {
+                note.children[0].remove();
+              }
+              const html = processXRef(null, note);
+              instance.setContent(html);
+            } 
+          }).finally(() => {
+            instance.enable();
+            instance.show();
+          });
+        }
+      }, function(instance) {
+      });
+    }
+        let selectedAnnoteEl;
+        const selectorForAnnotation = ( cell, annotation) => {
+          let cellAttr = 'data-code-cell="' + cell + '"';
+          let lineAttr = 'data-code-annotation="' +  annotation + '"';
+          const selector = 'span[' + cellAttr + '][' + lineAttr + ']';
+          return selector;
+        }
+        const selectCodeLines = (annoteEl) => {
+          const doc = window.document;
+          const targetCell = annoteEl.getAttribute("data-target-cell");
+          const targetAnnotation = annoteEl.getAttribute("data-target-annotation");
+          const annoteSpan = window.document.querySelector(selectorForAnnotation(targetCell, targetAnnotation));
+          const lines = annoteSpan.getAttribute("data-code-lines").split(",");
+          const lineIds = lines.map((line) => {
+            return targetCell + "-" + line;
+          })
+          let top = null;
+          let height = null;
+          let parent = null;
+          if (lineIds.length > 0) {
+              //compute the position of the single el (top and bottom and make a div)
+              const el = window.document.getElementById(lineIds[0]);
+              top = el.offsetTop;
+              height = el.offsetHeight;
+              parent = el.parentElement.parentElement;
+            if (lineIds.length > 1) {
+              const lastEl = window.document.getElementById(lineIds[lineIds.length - 1]);
+              const bottom = lastEl.offsetTop + lastEl.offsetHeight;
+              height = bottom - top;
+            }
+            if (top !== null && height !== null && parent !== null) {
+              // cook up a div (if necessary) and position it 
+              let div = window.document.getElementById("code-annotation-line-highlight");
+              if (div === null) {
+                div = window.document.createElement("div");
+                div.setAttribute("id", "code-annotation-line-highlight");
+                div.style.position = 'absolute';
+                parent.appendChild(div);
+              }
+              div.style.top = top - 2 + "px";
+              div.style.height = height + 4 + "px";
+              div.style.left = 0;
+              let gutterDiv = window.document.getElementById("code-annotation-line-highlight-gutter");
+              if (gutterDiv === null) {
+                gutterDiv = window.document.createElement("div");
+                gutterDiv.setAttribute("id", "code-annotation-line-highlight-gutter");
+                gutterDiv.style.position = 'absolute';
+                const codeCell = window.document.getElementById(targetCell);
+                const gutter = codeCell.querySelector('.code-annotation-gutter');
+                gutter.appendChild(gutterDiv);
+              }
+              gutterDiv.style.top = top - 2 + "px";
+              gutterDiv.style.height = height + 4 + "px";
+            }
+            selectedAnnoteEl = annoteEl;
+          }
+        };
+        const unselectCodeLines = () => {
+          const elementsIds = ["code-annotation-line-highlight", "code-annotation-line-highlight-gutter"];
+          elementsIds.forEach((elId) => {
+            const div = window.document.getElementById(elId);
+            if (div) {
+              div.remove();
+            }
+          });
+          selectedAnnoteEl = undefined;
+        };
+          // Handle positioning of the toggle
+      window.addEventListener(
+        "resize",
+        throttle(() => {
+          elRect = undefined;
+          if (selectedAnnoteEl) {
+            selectCodeLines(selectedAnnoteEl);
+          }
+        }, 10)
+      );
+      function throttle(fn, ms) {
+      let throttle = false;
+      let timer;
+        return (...args) => {
+          if(!throttle) { // first call gets through
+              fn.apply(this, args);
+              throttle = true;
+          } else { // all the others get throttled
+              if(timer) clearTimeout(timer); // cancel #2
+              timer = setTimeout(() => {
+                fn.apply(this, args);
+                timer = throttle = false;
+              }, ms);
+          }
+        };
+      }
+        // Attach click handler to the DT
+        const annoteDls = window.document.querySelectorAll('dt[data-target-cell]');
+        for (const annoteDlNode of annoteDls) {
+          annoteDlNode.addEventListener('click', (event) => {
+            const clickedEl = event.target;
+            if (clickedEl !== selectedAnnoteEl) {
+              unselectCodeLines();
+              const activeEl = window.document.querySelector('dt[data-target-cell].code-annotation-active');
+              if (activeEl) {
+                activeEl.classList.remove('code-annotation-active');
+              }
+              selectCodeLines(clickedEl);
+              clickedEl.classList.add('code-annotation-active');
+            } else {
+              // Unselect the line
+              unselectCodeLines();
+              clickedEl.classList.remove('code-annotation-active');
+            }
+          });
+        }
+    const findCites = (el) => {
+      const parentEl = el.parentElement;
+      if (parentEl) {
+        const cites = parentEl.dataset.cites;
+        if (cites) {
+          return {
+            el,
+            cites: cites.split(' ')
+          };
+        } else {
+          return findCites(el.parentElement)
+        }
+      } else {
+        return undefined;
+      }
+    };
+    var bibliorefs = window.document.querySelectorAll('a[role="doc-biblioref"]');
+    for (var i=0; i<bibliorefs.length; i++) {
+      const ref = bibliorefs[i];
+      const citeInfo = findCites(ref);
+      if (citeInfo) {
+        tippyHover(citeInfo.el, function() {
+          var popup = window.document.createElement('div');
+          citeInfo.cites.forEach(function(cite) {
+            var citeDiv = window.document.createElement('div');
+            citeDiv.classList.add('hanging-indent');
+            citeDiv.classList.add('csl-entry');
+            var biblioDiv = window.document.getElementById('ref-' + cite);
+            if (biblioDiv) {
+              citeDiv.innerHTML = biblioDiv.innerHTML;
+            }
+            popup.appendChild(citeDiv);
+          });
+          return popup.innerHTML;
+        });
+      }
+    }
+  });
+  </script>
+</div> <!-- /content -->
+
+
+
+
+</body></html>
