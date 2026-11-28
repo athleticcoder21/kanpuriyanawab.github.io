@@ -7,7 +7,7 @@ categories:
   - Inference
   - TPUs
 toc: true
-draft: true
+draft: false
 output-file: building_shared_coding_agent_on_tpus.html
 execute:
   enabled: false
