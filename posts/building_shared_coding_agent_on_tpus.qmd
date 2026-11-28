@@ -8,7 +8,9 @@ categories:
   - TPUs
 toc: true
 draft: false
-output-file: building_shared_coding_agent_on_tpus.html
+output-file: bringing-open-weight-coding-model-to-your-engineers.html
+aliases:
+  - /posts/building_shared_coding_agent_on_tpus.html
 execute:
   enabled: false
 ---
