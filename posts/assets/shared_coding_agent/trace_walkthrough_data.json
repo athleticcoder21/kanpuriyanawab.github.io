@@ -396,7 +396,7 @@
         "bash"
       ],
       "reasoning_preview": "There's one failing test: \"should save polar coordinates input correctly\" in Complex.test.js. Let's check whether this is a pre-existing one (unrelated to my changes). My changes were only to `lib/function/arithmetic/abs.js`. Polar coordinate input has nothing",
-      "content_preview": "One failure in Complex.test.js (polar coordinates) — unrelated to abs. Let me verify it's pre-existing by testing without my change:",
+      "content_preview": "One failure in Complex.test.js (polar coordinates), unrelated to abs. Let me verify it's pre-existing by testing without my change:",
       "tool_args_preview": "{\"command\": \"git stash && npx mocha test/type/Complex.test.js 2>&1 | grep -E \\\"passing|failing|save polar\\\"; git stash pop\", \"workdir\": \"/testbed\"}"
     },
     {
@@ -413,7 +413,7 @@
       "finish_reason": "stop",
       "tool_names": [],
       "reasoning_preview": "Confirmed: the Complex polar coordinate test fails even without my changes (it's a pre-existing issue, probably a quirk of the Node version's -0 formatting). My changes have been restored.\n\nSummary:\n- Bug: In `lib/function/arithmetic/abs.js`, when computing `a",
-      "content_preview": "Confirmed pre-existing (fails without my change too — a `-0`/`0` formatting quirk in this Node version). My fix is complete.\n\n**Summary**\n\nBug: `lib/function/arithmetic/abs.js:53` — the overflow-avoidance scaling branch does `im / re`. For `abs(0+0i)`, both ar",
+      "content_preview": "Confirmed pre-existing (fails without my change too, a `-0`/`0` formatting quirk in this Node version). My fix is complete.\n\n**Summary**\n\nBug: `lib/function/arithmetic/abs.js:53`: the overflow-avoidance scaling branch does `im / re`. For `abs(0+0i)`, both ar",
       "tool_args_preview": ""
     }
   ]

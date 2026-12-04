@@ -46,5 +46,6 @@ resources:
   - posts/assets/shared_coding_agent/load_cache_off.json
   - posts/assets/shared_coding_agent/iframe-theme.css
   - posts/assets/shared_coding_agent/iframe-theme.js
+  - posts/assets/shared_coding_agent/iframe-autosize.js
   - posts/assets/shared_coding_agent/measured_results.html
   - posts/assets/shared_coding_agent/measured_results.json

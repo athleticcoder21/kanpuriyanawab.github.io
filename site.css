@@ -1,4 +1,4 @@
-@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;1,0..72,400&family=JetBrains+Mono:wght@500;600&display=swap");
+@import url("https://fonts.googleapis.com/css2?family=Fraunces:opsz,wght@9..144,400;9..144,500;9..144,600;9..144,700&family=Newsreader:ital,opsz,wght@0,6..72,400;0,6..72,500;0,6..72,600;0,6..72,700;1,0..72,400&family=JetBrains+Mono:wght@500;600&display=swap");
 
 :root {
   --paper: #f8f6f0;
@@ -176,6 +176,32 @@ h2 {
   scroll-margin-top: 1.25rem;
 }
 
+#retained-history > h2 {
+  position: relative;
+  padding-bottom: 0.3rem;
+}
+
+#retained-history > h2 > .anchorjs-link {
+  position: absolute;
+  top: 0;
+  right: 0;
+  transform: translateX(100%);
+}
+
+#quarto-document-content:has(#retained-history) :is(h2, h3, h4, .callout-title-container) {
+  font-family: "Fraunces", Georgia, serif;
+  font-weight: 500;
+}
+
+#quarto-document-content:has(#retained-history) section li::marker {
+  font-weight: 700;
+}
+
+#quarto-document-content:has(#retained-history) :is(p, li) > strong {
+  font-family: inherit;
+  font-weight: 600;
+}
+
 h3 {
   margin-top: 1.5rem;
   margin-bottom: 0.4rem;
@@ -269,6 +295,16 @@ iframe {
   aspect-ratio: 16 / 9;
   height: auto;
   border: 1px solid var(--soft);
+}
+
+iframe[src*="assets/shared_coding_agent/"] {
+  display: block;
+  aspect-ratio: auto;
+  margin: 0.6rem 0;
+}
+
+iframe[src*="assets/shared_coding_agent/"] + p {
+  margin-top: 0.5rem;
 }
 
 table {
@@ -749,7 +785,4 @@ body.quarto-dark .quarto-categories .quarto-category {
     margin-right: 0;
   }
 
-  .request-lifecycle-frame {
-    height: 1080px !important;
-  }
 }
