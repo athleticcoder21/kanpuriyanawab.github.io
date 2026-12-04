@@ -8,7 +8,7 @@
   <script src="iframe-theme.js"></script>
   <style>
     * { box-sizing: border-box; }
-    body { margin: 0; padding: 14px; color: #1c2426; background: #f8f6f0; font: 15px/1.45 system-ui, sans-serif; }
+    body { margin: 0; color: #1c2426; background: #f8f6f0; font: 15px/1.45 system-ui, sans-serif; }
     .panel { max-width: 980px; margin: 0 auto; padding: 18px; border: 1px solid #dcd7c9; border-radius: 12px; background: #f8f6f0; }
     h2 { margin: 0 0 4px; color: #1c2426; font-size: 20px; }
     .intro, .caption { margin: 0; color: #43514f; font-size: 13px; }
@@ -108,7 +108,7 @@
       <span class="lane-label">Conversation cache (HBM)</span>
       <div class="lane"><span class="segment memory" style="width:32%">Built while reading conversation</span><span class="segment memory" style="width:36%">May remain during tool work</span><span class="segment memory" style="width:32%">Can be reused if retained</span></div>
     </div>
-    <p class="caption">While the tool runs, a cached copy of the conversation may occupy TPU memory (HBM). We have not measured whether it stays reusable until the next request; memory pressure may evict it.</p>
+    <p class="caption">While the tool runs, the inference server may keep the model state computed from the conversation in HBM. Memory pressure can evict that state before the next request.</p>
 
     <div class="outcomes" aria-label="Measured live task result">
       <div class="metric"><b>5</b><span>model requests</span></div>
